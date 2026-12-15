@@ -1,0 +1,2418 @@
+{
+  "actionTypes": {
+    "attest-plc-program": {
+      "apiName": "attest-plc-program",
+      "description": "Create or update a PLC program attestation record, verifying OpenPLC runtime compatibility and structured text source integrity.",
+      "displayName": "Attest PLC Program",
+      "operations": [
+        {
+          "objectTypeApiName": "PlcProgramAttestation",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "attestationId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AttestationId",
+          "required": true,
+          "typeClasses": []
+        },
+        "attestedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "AttestedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isVerified": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsVerified",
+          "required": false,
+          "typeClasses": []
+        },
+        "programName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ProgramName",
+          "required": true,
+          "typeClasses": []
+        },
+        "reviewId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ReviewId",
+          "required": false,
+          "typeClasses": []
+        },
+        "runtimeVersion": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RuntimeVersion",
+          "required": true,
+          "typeClasses": []
+        },
+        "structuredTextSource": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "StructuredTextSource",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.attest-plc-program",
+      "status": "ACTIVE"
+    },
+    "collect-telemetry-aggregate": {
+      "apiName": "collect-telemetry-aggregate",
+      "description": "Aggregate telemetry samples from OpenPLC, FUXA, RapidSCADA, or OPC-UA sources into a single monitoring record.",
+      "displayName": "Collect Telemetry Aggregate",
+      "operations": [
+        {
+          "objectTypeApiName": "TelemetryAggregateRecord",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "aggregateId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AggregateId",
+          "required": true,
+          "typeClasses": []
+        },
+        "collectedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CollectedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "meanValue": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "MeanValue",
+          "required": true,
+          "typeClasses": []
+        },
+        "sampleCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "SampleCount",
+          "required": true,
+          "typeClasses": []
+        },
+        "sourceSystem": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SourceSystem",
+          "required": true,
+          "typeClasses": []
+        },
+        "stdDeviation": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "StdDeviation",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.collect-telemetry-aggregate",
+      "status": "ACTIVE"
+    },
+    "conduct-silen-review": {
+      "apiName": "conduct-silen-review",
+      "description": "Initiate or complete a silent control-layer review ensuring no LLM or Murakumo inference touches safety-critical logic.",
+      "displayName": "Conduct Silent Seigyo Review",
+      "operations": [
+        {
+          "objectTypeApiName": "SilenSeigyoReview",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "findingsCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "FindingsCount",
+          "required": true,
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isApproved": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsApproved",
+          "required": false,
+          "typeClasses": []
+        },
+        "reviewId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ReviewId",
+          "required": true,
+          "typeClasses": []
+        },
+        "reviewedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ReviewedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "reviewerName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ReviewerName",
+          "required": true,
+          "typeClasses": []
+        },
+        "scope": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Scope",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.conduct-silen-review",
+      "status": "ACTIVE"
+    },
+    "issue-setpoint-envelope": {
+      "apiName": "issue-setpoint-envelope",
+      "description": "Issue a new setpoint envelope defining acceptable process variable ranges bounded by hardwired safety limits.",
+      "displayName": "Issue Setpoint Envelope",
+      "operations": [
+        {
+          "objectTypeApiName": "SetpointEnvelope",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "aggregateId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AggregateId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "envelopeId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EnvelopeId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isSafetyBounded": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsSafetyBounded",
+          "required": false,
+          "typeClasses": []
+        },
+        "issuedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "IssuedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "maxSetpoint": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "MaxSetpoint",
+          "required": true,
+          "typeClasses": []
+        },
+        "minSetpoint": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "MinSetpoint",
+          "required": true,
+          "typeClasses": []
+        },
+        "processVariable": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ProcessVariable",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.issue-setpoint-envelope",
+      "status": "ACTIVE"
+    },
+    "register-io-point": {
+      "apiName": "register-io-point",
+      "description": "Register a new field-level I/O point with its logical address, type classification, and hardwired safety relay status.",
+      "displayName": "Register I/O Point",
+      "operations": [
+        {
+          "objectTypeApiName": "IoPointRegistry",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "address": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Address",
+          "required": true,
+          "typeClasses": []
+        },
+        "attestationId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AttestationId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isHardwired": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsHardwired",
+          "required": false,
+          "typeClasses": []
+        },
+        "pointId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PointId",
+          "required": true,
+          "typeClasses": []
+        },
+        "pointName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PointName",
+          "required": true,
+          "typeClasses": []
+        },
+        "pointType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PointType",
+          "required": true,
+          "typeClasses": []
+        },
+        "registeredAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "RegisteredAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        },
+        "verificationId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "VerificationId",
+          "required": false,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.register-io-point",
+      "status": "ACTIVE"
+    },
+    "verify-interlock": {
+      "apiName": "verify-interlock",
+      "description": "Record a safety interlock verification pass or failure for E-stop, over-pressure, over-temperature, gas detection, light curtain, or LOTO checks.",
+      "displayName": "Verify Safety Interlock",
+      "operations": [
+        {
+          "objectTypeApiName": "InterlockVerificationRecord",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "envelopeId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EnvelopeId",
+          "required": false,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "failCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "FailCount",
+          "required": false,
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "interlockType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "InterlockType",
+          "required": true,
+          "typeClasses": []
+        },
+        "passCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "PassCount",
+          "required": true,
+          "typeClasses": []
+        },
+        "relayLevel": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RelayLevel",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        },
+        "verificationId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "VerificationId",
+          "required": true,
+          "typeClasses": []
+        },
+        "verifiedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "VerifiedAt",
+          "required": false,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.verify-interlock",
+      "status": "ACTIVE"
+    }
+  },
+  "actionTypesFullMetadata": {},
+  "interfaceTypes": {
+    "DomainGovernedArtifact": {
+      "allExtendsInterfaces": [],
+      "allLinks": {},
+      "allProperties": {
+        "egressPermitted": {
+          "apiName": "egressPermitted",
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
+          "displayName": "Egress Permitted",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "typeClasses": []
+        },
+        "executionMode": {
+          "apiName": "executionMode",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Palantir OSDK governed execution mode.",
+          "displayName": "Execution Mode",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "apiName": "governanceStatus",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Fail-closed OSDK governance state.",
+          "displayName": "Governance Status",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "apiName": "validationDigest",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+          "displayName": "Validation Digest",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "typeClasses": []
+        }
+      },
+      "allPropertiesV2": {},
+      "apiName": "DomainGovernedArtifact",
+      "description": "Common governed interface for cloud-itonami/app-itonami-seigyo under ADR-2608130100 and ADR-0093.",
+      "displayName": "DomainGovernedArtifact",
+      "extendsInterfaces": [],
+      "implementedByObjectTypes": [],
+      "links": {},
+      "properties": {
+        "egressPermitted": {
+          "apiName": "egressPermitted",
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
+          "displayName": "Egress Permitted",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "typeClasses": []
+        },
+        "executionMode": {
+          "apiName": "executionMode",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Palantir OSDK governed execution mode.",
+          "displayName": "Execution Mode",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "apiName": "governanceStatus",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Fail-closed OSDK governance state.",
+          "displayName": "Governance Status",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "apiName": "validationDigest",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+          "displayName": "Validation Digest",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "typeClasses": []
+        }
+      },
+      "propertiesV2": {},
+      "rid": "ri.interface.DomainGovernedArtifact"
+    }
+  },
+  "objectTypes": {
+    "InterlockVerificationRecord": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "verifiedPoints",
+          "cardinality": "MANY",
+          "displayName": "verifiedPoints",
+          "linkTypeRid": "ri.InterlockVerificationRecord.interlock-verifies-io-point.IoPointRegistry",
+          "objectTypeApiName": "IoPointRegistry",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "constrainingEnvelope",
+          "cardinality": "ONE",
+          "displayName": "constrainingEnvelope",
+          "foreignKeyPropertyApiName": "envelopeId",
+          "linkTypeRid": "ri.SetpointEnvelope.setpoint-constrains-interlock.InterlockVerificationRecord",
+          "objectTypeApiName": "SetpointEnvelope",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "InterlockVerificationRecord",
+        "datasources": [],
+        "description": "Record of safety interlock verification covering E-stop, over-pressure, over-temperature, gas detection, light curtain, and LOTO checks.",
+        "displayName": "Interlock Verification Record",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "verificationId",
+        "properties": {
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.InterlockVerificationRecord.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.InterlockVerificationRecord.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "envelopeId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EnvelopeId",
+            "rid": "ri.InterlockVerificationRecord.envelopeId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.InterlockVerificationRecord.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "failCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "FailCount",
+            "rid": "ri.InterlockVerificationRecord.failCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.InterlockVerificationRecord.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "interlockType": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "InterlockType",
+            "rid": "ri.InterlockVerificationRecord.interlockType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "passCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "PassCount",
+            "rid": "ri.InterlockVerificationRecord.passCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "relayLevel": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RelayLevel",
+            "rid": "ri.InterlockVerificationRecord.relayLevel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.InterlockVerificationRecord.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.InterlockVerificationRecord.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "VerificationId",
+            "rid": "ri.InterlockVerificationRecord.verificationId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verifiedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "VerifiedAt",
+            "rid": "ri.InterlockVerificationRecord.verifiedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.InterlockVerificationRecord",
+        "status": "ACTIVE",
+        "titleProperty": "verificationId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "IoPointRegistry": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "attestingProgram",
+          "cardinality": "ONE",
+          "displayName": "attestingProgram",
+          "foreignKeyPropertyApiName": "attestationId",
+          "linkTypeRid": "ri.PlcProgramAttestation.plc-program-has-io-points.IoPointRegistry",
+          "objectTypeApiName": "PlcProgramAttestation",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "verifyingRecord",
+          "cardinality": "ONE",
+          "displayName": "verifyingRecord",
+          "foreignKeyPropertyApiName": "verificationId",
+          "linkTypeRid": "ri.InterlockVerificationRecord.interlock-verifies-io-point.IoPointRegistry",
+          "objectTypeApiName": "InterlockVerificationRecord",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "IoPointRegistry",
+        "datasources": [],
+        "description": "Registry of field-level I/O points across the control layer, mapping physical sensors and actuators to logical addresses.",
+        "displayName": "I/O Point Registry",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "pointId",
+        "properties": {
+          "address": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Address",
+            "rid": "ri.IoPointRegistry.address",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "attestationId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "AttestationId",
+            "rid": "ri.IoPointRegistry.attestationId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.IoPointRegistry.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.IoPointRegistry.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.IoPointRegistry.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.IoPointRegistry.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isHardwired": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsHardwired",
+            "rid": "ri.IoPointRegistry.isHardwired",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "pointId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PointId",
+            "rid": "ri.IoPointRegistry.pointId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "pointName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PointName",
+            "rid": "ri.IoPointRegistry.pointName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "pointType": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PointType",
+            "rid": "ri.IoPointRegistry.pointType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "registeredAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RegisteredAt",
+            "rid": "ri.IoPointRegistry.registeredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.IoPointRegistry.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.IoPointRegistry.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "VerificationId",
+            "rid": "ri.IoPointRegistry.verificationId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.IoPointRegistry",
+        "status": "ACTIVE",
+        "titleProperty": "pointId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "PlcProgramAttestation": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "ioPoints",
+          "cardinality": "MANY",
+          "displayName": "ioPoints",
+          "linkTypeRid": "ri.PlcProgramAttestation.plc-program-has-io-points.IoPointRegistry",
+          "objectTypeApiName": "IoPointRegistry",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "reviewingRecord",
+          "cardinality": "ONE",
+          "displayName": "reviewingRecord",
+          "foreignKeyPropertyApiName": "reviewId",
+          "linkTypeRid": "ri.SilenSeigyoReview.review-covers-plc-program.PlcProgramAttestation",
+          "objectTypeApiName": "SilenSeigyoReview",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "PlcProgramAttestation",
+        "datasources": [],
+        "description": "Attestation record for a PLC logic program verified under the seigyo charter, covering OpenPLC L1 runtime and structured text source provenance.",
+        "displayName": "PLC Program Attestation",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "attestationId",
+        "properties": {
+          "attestationId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "AttestationId",
+            "rid": "ri.PlcProgramAttestation.attestationId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "attestedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "AttestedAt",
+            "rid": "ri.PlcProgramAttestation.attestedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.PlcProgramAttestation.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.PlcProgramAttestation.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.PlcProgramAttestation.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.PlcProgramAttestation.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isVerified": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsVerified",
+            "rid": "ri.PlcProgramAttestation.isVerified",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "programName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ProgramName",
+            "rid": "ri.PlcProgramAttestation.programName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reviewId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ReviewId",
+            "rid": "ri.PlcProgramAttestation.reviewId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "runtimeVersion": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RuntimeVersion",
+            "rid": "ri.PlcProgramAttestation.runtimeVersion",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "structuredTextSource": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "StructuredTextSource",
+            "rid": "ri.PlcProgramAttestation.structuredTextSource",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.PlcProgramAttestation.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.PlcProgramAttestation.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.PlcProgramAttestation",
+        "status": "ACTIVE",
+        "titleProperty": "attestationId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "SetpointEnvelope": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "telemetrySource",
+          "cardinality": "ONE",
+          "displayName": "telemetrySource",
+          "foreignKeyPropertyApiName": "aggregateId",
+          "linkTypeRid": "ri.TelemetryAggregateRecord.telemetry-feeds-setpoint.SetpointEnvelope",
+          "objectTypeApiName": "TelemetryAggregateRecord",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "constrainedVerifications",
+          "cardinality": "MANY",
+          "displayName": "constrainedVerifications",
+          "linkTypeRid": "ri.SetpointEnvelope.setpoint-constrains-interlock.InterlockVerificationRecord",
+          "objectTypeApiName": "InterlockVerificationRecord",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "SetpointEnvelope",
+        "datasources": [],
+        "description": "Envelope defining acceptable setpoint ranges for a controlled process variable, bounded by safety limits.",
+        "displayName": "Setpoint Envelope",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "envelopeId",
+        "properties": {
+          "aggregateId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "AggregateId",
+            "rid": "ri.SetpointEnvelope.aggregateId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.SetpointEnvelope.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.SetpointEnvelope.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "envelopeId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EnvelopeId",
+            "rid": "ri.SetpointEnvelope.envelopeId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.SetpointEnvelope.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.SetpointEnvelope.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isSafetyBounded": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsSafetyBounded",
+            "rid": "ri.SetpointEnvelope.isSafetyBounded",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "issuedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "IssuedAt",
+            "rid": "ri.SetpointEnvelope.issuedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "maxSetpoint": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "MaxSetpoint",
+            "rid": "ri.SetpointEnvelope.maxSetpoint",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "minSetpoint": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "MinSetpoint",
+            "rid": "ri.SetpointEnvelope.minSetpoint",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "processVariable": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ProcessVariable",
+            "rid": "ri.SetpointEnvelope.processVariable",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.SetpointEnvelope.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.SetpointEnvelope.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.SetpointEnvelope",
+        "status": "ACTIVE",
+        "titleProperty": "envelopeId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "SilenSeigyoReview": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "reviewedPrograms",
+          "cardinality": "MANY",
+          "displayName": "reviewedPrograms",
+          "linkTypeRid": "ri.SilenSeigyoReview.review-covers-plc-program.PlcProgramAttestation",
+          "objectTypeApiName": "PlcProgramAttestation",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "SilenSeigyoReview",
+        "datasources": [],
+        "description": "Review record for silent control-layer changes, ensuring no LLM or Murakumo inference touches safety-critical interlock logic.",
+        "displayName": "Silent Seigyo Review",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "reviewId",
+        "properties": {
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.SilenSeigyoReview.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.SilenSeigyoReview.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.SilenSeigyoReview.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "findingsCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "FindingsCount",
+            "rid": "ri.SilenSeigyoReview.findingsCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.SilenSeigyoReview.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isApproved": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsApproved",
+            "rid": "ri.SilenSeigyoReview.isApproved",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reviewId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ReviewId",
+            "rid": "ri.SilenSeigyoReview.reviewId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reviewedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ReviewedAt",
+            "rid": "ri.SilenSeigyoReview.reviewedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reviewerName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ReviewerName",
+            "rid": "ri.SilenSeigyoReview.reviewerName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "scope": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Scope",
+            "rid": "ri.SilenSeigyoReview.scope",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.SilenSeigyoReview.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.SilenSeigyoReview.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.SilenSeigyoReview",
+        "status": "ACTIVE",
+        "titleProperty": "reviewId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "TelemetryAggregateRecord": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "setpointEnvelopes",
+          "cardinality": "MANY",
+          "displayName": "setpointEnvelopes",
+          "linkTypeRid": "ri.TelemetryAggregateRecord.telemetry-feeds-setpoint.SetpointEnvelope",
+          "objectTypeApiName": "SetpointEnvelope",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "TelemetryAggregateRecord",
+        "datasources": [],
+        "description": "Aggregated telemetry data from field devices and SCADA systems, used for process monitoring and PID loop tuning.",
+        "displayName": "Telemetry Aggregate Record",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "aggregateId",
+        "properties": {
+          "aggregateId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "AggregateId",
+            "rid": "ri.TelemetryAggregateRecord.aggregateId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "collectedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CollectedAt",
+            "rid": "ri.TelemetryAggregateRecord.collectedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.TelemetryAggregateRecord.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.TelemetryAggregateRecord.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.TelemetryAggregateRecord.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.TelemetryAggregateRecord.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "meanValue": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "MeanValue",
+            "rid": "ri.TelemetryAggregateRecord.meanValue",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sampleCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "SampleCount",
+            "rid": "ri.TelemetryAggregateRecord.sampleCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sourceSystem": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SourceSystem",
+            "rid": "ri.TelemetryAggregateRecord.sourceSystem",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "stdDeviation": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "StdDeviation",
+            "rid": "ri.TelemetryAggregateRecord.stdDeviation",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.TelemetryAggregateRecord.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.TelemetryAggregateRecord.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.TelemetryAggregateRecord",
+        "status": "ACTIVE",
+        "titleProperty": "aggregateId"
+      },
+      "sharedPropertyTypeMapping": {}
+    }
+  },
+  "ontology": {
+    "apiName": "cloudItonamiAppItonamiSeigyo",
+    "description": "ISA-95 L0–L2 industrial control layer ontology covering PLC programs, SCADA projects, interlock verification, telemetry, and safety attestation for the seigyo substrate actor.",
+    "displayName": "Seigyo Industrial Control Ontology",
+    "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-seigyo-v1"
+  },
+  "queryTypes": {},
+  "sharedPropertyTypes": {
+    "egressPermitted": {
+      "apiName": "egressPermitted",
+      "dataType": {
+        "type": "boolean"
+      },
+      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
+      "displayName": "Egress Permitted",
+      "rid": "ri.spt.egressPermitted",
+      "typeClasses": []
+    },
+    "executionMode": {
+      "apiName": "executionMode",
+      "dataType": {
+        "type": "string"
+      },
+      "description": "Palantir OSDK governed execution mode.",
+      "displayName": "Execution Mode",
+      "rid": "ri.spt.executionMode",
+      "typeClasses": []
+    },
+    "governanceStatus": {
+      "apiName": "governanceStatus",
+      "dataType": {
+        "type": "string"
+      },
+      "description": "Fail-closed OSDK governance state.",
+      "displayName": "Governance Status",
+      "rid": "ri.spt.governanceStatus",
+      "typeClasses": []
+    },
+    "validationDigest": {
+      "apiName": "validationDigest",
+      "dataType": {
+        "type": "string"
+      },
+      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+      "displayName": "Validation Digest",
+      "rid": "ri.spt.validationDigest",
+      "typeClasses": []
+    }
+  },
+  "valueTypes": {}
+}
