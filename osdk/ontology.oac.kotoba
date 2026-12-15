@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-seigyo
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.seigyoindustrialcontrol.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-seigyo")
+  (:iri-base "https://itonami.cloud/ns/seigyo-industrial-control#")
+
+  (class :seigyo-industrial-control/PlcProgramAttestation
+    (:extends [:kotoba/Resource])
+    (:implements [:seigyo-industrial-control/DomainGovernedArtifact])
+    (:primary-key :seigyo-industrial-control/attestationId)
+    (:required [:seigyo-industrial-control/attestationId :seigyo-industrial-control/programName :seigyo-industrial-control/runtimeVersion :seigyo-industrial-control/structuredTextSource :seigyo-industrial-control/attestedAt :seigyo-industrial-control/isVerified :seigyo-industrial-control/reviewId])
+    (:invariant "No LLM inference, Murakumo reasoning, or koto-based logic may participate in any safety interlock decision path.")
+    (:meaning "Absolute safety invariant enforcing that all interlocks (E-stop, over-pressure, over-temperature, gas detection, light curtain, LOTO) are im"))
+
+  (class :seigyo-industrial-control/IoPointRegistry
+    (:extends [:kotoba/Resource])
+    (:implements [:seigyo-industrial-control/DomainGovernedArtifact])
+    (:primary-key :seigyo-industrial-control/pointId)
+    (:required [:seigyo-industrial-control/pointId :seigyo-industrial-control/pointName :seigyo-industrial-control/pointType :seigyo-industrial-control/address :seigyo-industrial-control/isHardwired :seigyo-industrial-control/registeredAt :seigyo-industrial-control/attestationId :seigyo-industrial-control/verificationId])
+    (:invariant "Every PlcProgramAttestation must reference a structured text source and an OpenPLC runtime version; unattested programs are rejected at impo")
+    (:meaning "Ensures every PLC program, SCADA project, and runtime artifact carries a verifiable attestation chain from source to deployment."))
+
+  (class :seigyo-industrial-control/InterlockVerificationRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:seigyo-industrial-control/DomainGovernedArtifact])
+    (:primary-key :seigyo-industrial-control/verificationId)
+    (:required [:seigyo-industrial-control/verificationId :seigyo-industrial-control/interlockType :seigyo-industrial-control/relayLevel :seigyo-industrial-control/passCount :seigyo-industrial-control/failCount :seigyo-industrial-control/verifiedAt :seigyo-industrial-control/envelopeId])
+    (:invariant "Any telemetry or setpoint operation must reference an IoPointRegistry entry with isHardwired=true for safety-critical paths.")
+    (:meaning "Enforces the ISA-95 L0–L2 boundary by restricting fieldbus interactions to registered I/O points only."))
+
+  (class :seigyo-industrial-control/TelemetryAggregateRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:seigyo-industrial-control/DomainGovernedArtifact])
+    (:primary-key :seigyo-industrial-control/aggregateId)
+    (:required [:seigyo-industrial-control/aggregateId :seigyo-industrial-control/sourceSystem :seigyo-industrial-control/sampleCount :seigyo-industrial-control/meanValue :seigyo-industrial-control/stdDeviation :seigyo-industrial-control/collectedAt])
+    (:invariant "SilenSeigyoReview.isApproved must be true before any PlcProgramAttestation.isVerified can transition from false to true.")
+    (:meaning "Gates control-layer changes through a silent review process that prohibits automated inference from modifying safety logic."))
+
+  (class :seigyo-industrial-control/SetpointEnvelope
+    (:extends [:kotoba/Resource])
+    (:implements [:seigyo-industrial-control/DomainGovernedArtifact])
+    (:primary-key :seigyo-industrial-control/envelopeId)
+    (:required [:seigyo-industrial-control/envelopeId :seigyo-industrial-control/processVariable :seigyo-industrial-control/minSetpoint :seigyo-industrial-control/maxSetpoint :seigyo-industrial-control/isSafetyBounded :seigyo-industrial-control/issuedAt :seigyo-industrial-control/aggregateId])
+    (:invariant "SetpointEnvelope.isSafetyBounded must be true for any envelope linked to an InterlockVerificationRecord.")
+    (:meaning "Ensures all process variable setpoints remain within hardwired safety bounds defined by the SetpointEnvelope."))
+
+  (class :seigyo-industrial-control/SilenSeigyoReview
+    (:extends [:kotoba/Resource])
+    (:implements [:seigyo-industrial-control/DomainGovernedArtifact])
+    (:primary-key :seigyo-industrial-control/reviewId)
+    (:required [:seigyo-industrial-control/reviewId :seigyo-industrial-control/reviewerName :seigyo-industrial-control/scope :seigyo-industrial-control/findingsCount :seigyo-industrial-control/isApproved :seigyo-industrial-control/reviewedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "Review record for silent control-layer changes, ensuring no LLM or Murakumo inference touches safety-critical interlock logic."))
+
+  (relation :seigyo-industrial-control/plcProgramHasIoPoints
+    (:from :seigyo-industrial-control/PlcProgramAttestation)
+    (:to :seigyo-industrial-control/IoPointRegistry)
+    (:foreign-key :seigyo-industrial-control/attestationId))
+
+  (relation :seigyo-industrial-control/interlockVerifiesIoPoint
+    (:from :seigyo-industrial-control/InterlockVerificationRecord)
+    (:to :seigyo-industrial-control/IoPointRegistry)
+    (:foreign-key :seigyo-industrial-control/verificationId))
+
+  (relation :seigyo-industrial-control/telemetryFeedsSetpoint
+    (:from :seigyo-industrial-control/TelemetryAggregateRecord)
+    (:to :seigyo-industrial-control/SetpointEnvelope)
+    (:foreign-key :seigyo-industrial-control/aggregateId))
+
+  (relation :seigyo-industrial-control/reviewCoversPlcProgram
+    (:from :seigyo-industrial-control/SilenSeigyoReview)
+    (:to :seigyo-industrial-control/PlcProgramAttestation)
+    (:foreign-key :seigyo-industrial-control/reviewId))
+
+  (relation :seigyo-industrial-control/setpointConstrainsInterlock
+    (:from :seigyo-industrial-control/SetpointEnvelope)
+    (:to :seigyo-industrial-control/InterlockVerificationRecord)
+    (:foreign-key :seigyo-industrial-control/envelopeId))
+
+  (action :seigyo-industrial-control/attest-plc-program
+    (:target :seigyo-industrial-control/PlcProgramAttestation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create or update a PLC program attestation record, verifying OpenPLC runtime compatibility and structured text source integrity."))
+
+  (action :seigyo-industrial-control/register-io-point
+    (:target :seigyo-industrial-control/IoPointRegistry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a new field-level I/O point with its logical address, type classification, and hardwired safety relay status."))
+
+  (action :seigyo-industrial-control/verify-interlock
+    (:target :seigyo-industrial-control/InterlockVerificationRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record a safety interlock verification pass or failure for E-stop, over-pressure, over-temperature, gas detection, light curtain, or LOTO checks."))
+
+  (action :seigyo-industrial-control/collect-telemetry-aggregate
+    (:target :seigyo-industrial-control/TelemetryAggregateRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Aggregate telemetry samples from OpenPLC, FUXA, RapidSCADA, or OPC-UA sources into a single monitoring record."))
+
+  (action :seigyo-industrial-control/issue-setpoint-envelope
+    (:target :seigyo-industrial-control/SetpointEnvelope)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Issue a new setpoint envelope defining acceptable process variable ranges bounded by hardwired safety limits."))
+
+  (action :seigyo-industrial-control/conduct-silen-review
+    (:target :seigyo-industrial-control/SilenSeigyoReview)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiate or complete a silent control-layer review ensuring no LLM or Murakumo inference touches safety-critical logic."))
+
+)
