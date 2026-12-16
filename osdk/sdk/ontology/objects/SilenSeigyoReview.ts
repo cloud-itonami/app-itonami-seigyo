@@ -17,24 +17,34 @@ import type {
 
 export namespace SilenSeigyoReview {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'criticalFindingsCount'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'findingsCount'
     | 'governanceStatus'
-    | 'isApproved'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'reviewedAt'
-    | 'reviewerName'
-    | 'reviewId'
-    | 'scope'
+    | 'reviewerId'
+    | 'reviewOutcome'
+    | 'reviewScope'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly reviewedPrograms: PlcProgramAttestation.ObjectSet;
+    readonly reviewedArtifacts: PlcProgramAttestation.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -44,9 +54,21 @@ export namespace SilenSeigyoReview {
     /**
      *   property status: active
      *
+     *   display name: 'CriticalFindingsCount'
+     */
+    readonly criticalFindingsCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -68,9 +90,15 @@ export namespace SilenSeigyoReview {
     /**
      *   property status: active
      *
-     *   display name: 'IsApproved'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isApproved: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,21 +108,21 @@ export namespace SilenSeigyoReview {
     /**
      *   property status: active
      *
-     *   display name: 'ReviewerName'
+     *   display name: 'ReviewerId'
      */
-    readonly reviewerName: $PropType['string'] | undefined;
+    readonly reviewerId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReviewId'
+     *   display name: 'ReviewOutcome'
      */
-    readonly reviewId: $PropType['string'];
+    readonly reviewOutcome: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Scope'
+     *   display name: 'ReviewScope'
      */
-    readonly scope: $PropType['string'] | undefined;
+    readonly reviewScope: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -128,17 +156,17 @@ export interface SilenSeigyoReview extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'SilenSeigyoReview';
-  primaryKeyApiName: 'reviewId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: SilenSeigyoReview.ObjectSet;
     props: SilenSeigyoReview.Props;
     linksType: SilenSeigyoReview.Links;
     strictProps: SilenSeigyoReview.StrictProps;
-    requiredProps: 'reviewId';
+    requiredProps: 'entityId';
     apiName: 'SilenSeigyoReview';
-    description: 'Review record for silent control-layer changes, ensuring no LLM or Murakumo inference touches safety-critical interlock logic.';
-    displayName: 'Silent Seigyo Review';
+    description: 'Safety Integrity Level review record for control layer artifacts, ensuring compliance with the seigyo safety charter and ADR governance gates.';
+    displayName: 'SIL Seigyo Review';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,18 +174,24 @@ export interface SilenSeigyoReview extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      reviewedPrograms: $ObjectMetadata.Link<PlcProgramAttestation, true>;
+      reviewedArtifacts: $ObjectMetadata.Link<PlcProgramAttestation, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'reviewId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -167,9 +201,21 @@ export interface SilenSeigyoReview extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CriticalFindingsCount'
+       */
+      criticalFindingsCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,9 +237,15 @@ export interface SilenSeigyoReview extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsApproved'
+       *   display name: 'OntologyVerificationState'
        */
-      isApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +255,21 @@ export interface SilenSeigyoReview extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ReviewerName'
+       *   display name: 'ReviewerId'
        */
-      reviewerName: $PropertyDef<'string', 'nullable', 'single'>;
+      reviewerId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReviewId'
+       *   display name: 'ReviewOutcome'
        */
-      reviewId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      reviewOutcome: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Scope'
+       *   display name: 'ReviewScope'
        */
-      scope: $PropertyDef<'string', 'nullable', 'single'>;
+      reviewScope: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,7 +285,7 @@ export interface SilenSeigyoReview extends $ObjectTypeDefinition {
     };
     rid: 'ri.SilenSeigyoReview';
     status: 'ACTIVE';
-    titleProperty: 'reviewId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +295,7 @@ export const SilenSeigyoReview = {
   type: 'object',
   apiName: 'SilenSeigyoReview',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'reviewId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.SilenSeigyoReview',

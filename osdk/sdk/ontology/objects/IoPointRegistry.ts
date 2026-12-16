@@ -2,7 +2,10 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { PlcProgramAttestation } from './PlcProgramAttestation.js';
-import type { InterlockVerificationRecord } from './InterlockVerificationRecord.js';
+import type { SetpointEnvelope } from './SetpointEnvelope.js';
+import type { TelemetryAggregateRecord } from './TelemetryAggregateRecord.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,39 +21,44 @@ import type {
 
 export namespace IoPointRegistry {
   export type PropertyKeys =
-    | 'address'
-    | 'attestationId'
+    | 'calibrationDue'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'engineeringUnit'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isHardwired'
-    | 'pointId'
-    | 'pointName'
+    | 'ontologyVerificationState'
+    | 'pointAddress'
     | 'pointType'
-    | 'registeredAt'
+    | 'rangeHigh'
+    | 'rangeLow'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'verificationId';
+    | 'validationDigest';
 
   export interface Links {
-    readonly attestingProgram: $SingleLinkAccessor<PlcProgramAttestation>;
-    readonly verifyingRecord: $SingleLinkAccessor<InterlockVerificationRecord>;
+    readonly attestedPoints: PlcProgramAttestation.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly contributingAggregate: $SingleLinkAccessor<TelemetryAggregateRecord>;
+    readonly issuingEnvelope: $SingleLinkAccessor<SetpointEnvelope>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'Address'
+     *   display name: 'CalibrationDue'
      */
-    readonly address: $PropType['string'] | undefined;
+    readonly calibrationDue: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AttestationId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly attestationId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -66,6 +74,18 @@ export namespace IoPointRegistry {
     /**
      *   property status: active
      *
+     *   display name: 'EngineeringUnit'
+     */
+    readonly engineeringUnit: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -78,21 +98,15 @@ export namespace IoPointRegistry {
     /**
      *   property status: active
      *
-     *   display name: 'IsHardwired'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isHardwired: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PointId'
+     *   display name: 'PointAddress'
      */
-    readonly pointId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'PointName'
-     */
-    readonly pointName: $PropType['string'] | undefined;
+    readonly pointAddress: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -102,9 +116,21 @@ export namespace IoPointRegistry {
     /**
      *   property status: active
      *
-     *   display name: 'RegisteredAt'
+     *   display name: 'RangeHigh'
      */
-    readonly registeredAt: $PropType['timestamp'] | undefined;
+    readonly rangeHigh: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RangeLow'
+     */
+    readonly rangeLow: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -117,12 +143,6 @@ export namespace IoPointRegistry {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'VerificationId'
-     */
-    readonly verificationId: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -144,16 +164,16 @@ export interface IoPointRegistry extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'IoPointRegistry';
-  primaryKeyApiName: 'pointId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: IoPointRegistry.ObjectSet;
     props: IoPointRegistry.Props;
     linksType: IoPointRegistry.Links;
     strictProps: IoPointRegistry.StrictProps;
-    requiredProps: 'pointId';
+    requiredProps: 'entityId';
     apiName: 'IoPointRegistry';
-    description: 'Registry of field-level I/O points across the control layer, mapping physical sensors and actuators to logical addresses.';
+    description: 'Canonical registry of field-level I/O points across all manufacturing cells, binding physical sensors and actuators to control logic addresses.';
     displayName: 'I/O Point Registry';
     icon: {
       type: 'blueprint';
@@ -162,31 +182,34 @@ export interface IoPointRegistry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      attestingProgram: $ObjectMetadata.Link<PlcProgramAttestation, false>;
-      verifyingRecord: $ObjectMetadata.Link<InterlockVerificationRecord, false>;
+      attestedPoints: $ObjectMetadata.Link<PlcProgramAttestation, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      contributingAggregate: $ObjectMetadata.Link<TelemetryAggregateRecord, false>;
+      issuingEnvelope: $ObjectMetadata.Link<SetpointEnvelope, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'pointId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'Address'
+       *   display name: 'CalibrationDue'
        */
-      address: $PropertyDef<'string', 'nullable', 'single'>;
+      calibrationDue: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AttestationId'
+       *   display name: 'CanonicalTargetId'
        */
-      attestationId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,6 +225,18 @@ export interface IoPointRegistry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EngineeringUnit'
+       */
+      engineeringUnit: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -214,21 +249,15 @@ export interface IoPointRegistry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsHardwired'
+       *   display name: 'OntologyVerificationState'
        */
-      isHardwired: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PointId'
+       *   display name: 'PointAddress'
        */
-      pointId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'PointName'
-       */
-      pointName: $PropertyDef<'string', 'nullable', 'single'>;
+      pointAddress: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -238,9 +267,21 @@ export interface IoPointRegistry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RegisteredAt'
+       *   display name: 'RangeHigh'
        */
-      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      rangeHigh: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RangeLow'
+       */
+      rangeLow: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -253,16 +294,10 @@ export interface IoPointRegistry extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'VerificationId'
-       */
-      verificationId: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.IoPointRegistry';
     status: 'ACTIVE';
-    titleProperty: 'pointId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -272,7 +307,7 @@ export const IoPointRegistry = {
   type: 'object',
   apiName: 'IoPointRegistry',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'pointId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.IoPointRegistry',

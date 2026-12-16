@@ -11,17 +11,29 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace collectTelemetryAggregate {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    aggregateId: {
-      displayName: 'AggregateId';
+    aggregateWindowEnd: {
+      displayName: 'AggregateWindowEnd';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'timestamp';
     };
-    collectedAt: {
-      displayName: 'CollectedAt';
+    aggregateWindowStart: {
+      displayName: 'AggregateWindowStart';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    alarmEventCount: {
+      displayName: 'AlarmEventCount';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'integer';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -34,6 +46,12 @@ export namespace collectTelemetryAggregate {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -50,20 +68,26 @@ export namespace collectTelemetryAggregate {
     meanValue: {
       displayName: 'MeanValue';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'double';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     sampleCount: {
       displayName: 'SampleCount';
       multiplicity: false;
       nullable: false;
       type: 'integer';
-    };
-    sourceSystem: {
-      displayName: 'SourceSystem';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     stdDeviation: {
       displayName: 'StdDeviation';
@@ -86,26 +110,34 @@ export namespace collectTelemetryAggregate {
   };
 
   /**
-   * Aggregate telemetry samples from OpenPLC, FUXA, RapidSCADA, or OPC-UA sources into a single monitoring record.
+   * Aggregates telemetry samples from registered I/O points into a time-windowed record for monitoring and analysis.
    */
   export interface Params {
-    readonly aggregateId: ActionParam.PrimitiveType<'string'>;
+    readonly aggregateWindowEnd: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly collectedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly aggregateWindowStart: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly alarmEventCount?: ActionParam.PrimitiveType<'integer'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly meanValue: ActionParam.PrimitiveType<'double'>;
+    readonly meanValue?: ActionParam.PrimitiveType<'double'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly sampleCount: ActionParam.PrimitiveType<'integer'>;
-
-    readonly sourceSystem: ActionParam.PrimitiveType<'string'>;
 
     readonly stdDeviation?: ActionParam.PrimitiveType<'double'> | null;
 
@@ -117,7 +149,7 @@ export namespace collectTelemetryAggregate {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Aggregate telemetry samples from OpenPLC, FUXA, RapidSCADA, or OPC-UA sources into a single monitoring record.
+     * Aggregates telemetry samples from registered I/O points into a time-windowed record for monitoring and analysis.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: collectTelemetryAggregate.Params,
@@ -132,21 +164,25 @@ export namespace collectTelemetryAggregate {
 }
 
 /**
- * Aggregate telemetry samples from OpenPLC, FUXA, RapidSCADA, or OPC-UA sources into a single monitoring record.
+ * Aggregates telemetry samples from registered I/O points into a time-windowed record for monitoring and analysis.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} aggregateId
- * @param {ActionParam.PrimitiveType<"timestamp">} [collectedAt]
+ * @param {ActionParam.PrimitiveType<"timestamp">} aggregateWindowEnd
+ * @param {ActionParam.PrimitiveType<"timestamp">} aggregateWindowStart
+ * @param {ActionParam.PrimitiveType<"integer">} [alarmEventCount]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"double">} meanValue
+ * @param {ActionParam.PrimitiveType<"double">} [meanValue]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"integer">} sampleCount
- * @param {ActionParam.PrimitiveType<"string">} sourceSystem
  * @param {ActionParam.PrimitiveType<"double">} [stdDeviation]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -154,7 +190,7 @@ export namespace collectTelemetryAggregate {
 export interface collectTelemetryAggregate extends ActionDefinition<collectTelemetryAggregate.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'collectTelemetryAggregate';
-    description: 'Aggregate telemetry samples from OpenPLC, FUXA, RapidSCADA, or OPC-UA sources into a single monitoring record.';
+    description: 'Aggregates telemetry samples from registered I/O points into a time-windowed record for monitoring and analysis.';
     displayName: 'Collect Telemetry Aggregate';
     modifiedEntities: {
       TelemetryAggregateRecord: {

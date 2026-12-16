@@ -11,17 +11,35 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace conductSilenReview {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
+    criticalFindingsCount: {
+      displayName: 'CriticalFindingsCount';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
+    };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -32,7 +50,7 @@ export namespace conductSilenReview {
     findingsCount: {
       displayName: 'FindingsCount';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'integer';
     };
     governanceStatus: {
@@ -41,32 +59,38 @@ export namespace conductSilenReview {
       nullable: false;
       type: 'string';
     };
-    isApproved: {
-      displayName: 'IsApproved';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     reviewedAt: {
       displayName: 'ReviewedAt';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
     };
-    reviewerName: {
-      displayName: 'ReviewerName';
+    reviewerId: {
+      displayName: 'ReviewerId';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    reviewId: {
-      displayName: 'ReviewId';
+    reviewOutcome: {
+      displayName: 'ReviewOutcome';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    scope: {
-      displayName: 'Scope';
+    reviewScope: {
+      displayName: 'ReviewScope';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -86,28 +110,36 @@ export namespace conductSilenReview {
   };
 
   /**
-   * Initiate or complete a silent control-layer review ensuring no LLM or Murakumo inference touches safety-critical logic.
+   * Initiates and records a Safety Integrity Level review of control layer artifacts against the seigyo safety charter.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly criticalFindingsCount?: ActionParam.PrimitiveType<'integer'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly findingsCount: ActionParam.PrimitiveType<'integer'>;
+    readonly findingsCount?: ActionParam.PrimitiveType<'integer'> | null;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isApproved?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly reviewedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly reviewerName: ActionParam.PrimitiveType<'string'>;
+    readonly reviewedAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly reviewId: ActionParam.PrimitiveType<'string'>;
+    readonly reviewerId: ActionParam.PrimitiveType<'string'>;
 
-    readonly scope: ActionParam.PrimitiveType<'string'>;
+    readonly reviewOutcome?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly reviewScope: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +149,7 @@ export namespace conductSilenReview {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Initiate or complete a silent control-layer review ensuring no LLM or Murakumo inference touches safety-critical logic.
+     * Initiates and records a Safety Integrity Level review of control layer artifacts against the seigyo safety charter.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: conductSilenReview.Params,
@@ -132,30 +164,34 @@ export namespace conductSilenReview {
 }
 
 /**
- * Initiate or complete a silent control-layer review ensuring no LLM or Murakumo inference touches safety-critical logic.
+ * Initiates and records a Safety Integrity Level review of control layer artifacts against the seigyo safety charter.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"integer">} [criticalFindingsCount]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"integer">} findingsCount
+ * @param {ActionParam.PrimitiveType<"integer">} [findingsCount]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isApproved]
- * @param {ActionParam.PrimitiveType<"timestamp">} [reviewedAt]
- * @param {ActionParam.PrimitiveType<"string">} reviewerName
- * @param {ActionParam.PrimitiveType<"string">} reviewId
- * @param {ActionParam.PrimitiveType<"string">} scope
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} reviewedAt
+ * @param {ActionParam.PrimitiveType<"string">} reviewerId
+ * @param {ActionParam.PrimitiveType<"string">} [reviewOutcome]
+ * @param {ActionParam.PrimitiveType<"string">} reviewScope
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface conductSilenReview extends ActionDefinition<conductSilenReview.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'conductSilenReview';
-    description: 'Initiate or complete a silent control-layer review ensuring no LLM or Murakumo inference touches safety-critical logic.';
-    displayName: 'Conduct Silent Seigyo Review';
+    description: 'Initiates and records a Safety Integrity Level review of control layer artifacts against the seigyo safety charter.';
+    displayName: 'Conduct SIL Review';
     modifiedEntities: {
       SilenSeigyoReview: {
         created: true;

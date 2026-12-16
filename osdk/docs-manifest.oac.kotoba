@@ -1,0 +1,30 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-seigyo
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.seigyoindustrialcontrol.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-seigyo")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 3)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 3395)
+    (:md/sha256 "625237491b86cb61e7e24dfd9bca10187dcc736a4c6747cf22a5101a5cf087cf"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "MATURITY.md")
+    (:md/role :doc)
+    (:md/bytes 2564)
+    (:md/sha256 "b84f577d64136037cfd980bc77e0852b87f3ffbd41ffe3e787f7f605ec8d8844"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 4934)
+    (:md/sha256 "63c4d89efa7a3cd64af469b235a275dba968d625baab1913af7970cb653c0b1f"))
+
+)

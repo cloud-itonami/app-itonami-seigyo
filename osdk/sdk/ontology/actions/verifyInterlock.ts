@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace verifyInterlock {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -23,10 +29,10 @@ export namespace verifyInterlock {
       nullable: false;
       type: 'boolean';
     };
-    envelopeId: {
-      displayName: 'EnvelopeId';
+    entityId: {
+      displayName: 'EntityId';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'string';
     };
     executionMode: {
@@ -35,11 +41,11 @@ export namespace verifyInterlock {
       nullable: false;
       type: 'string';
     };
-    failCount: {
-      displayName: 'FailCount';
+    failSafeConfirmed: {
+      displayName: 'FailSafeConfirmed';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'boolean';
     };
     governanceStatus: {
       displayName: 'GovernanceStatus';
@@ -47,20 +53,32 @@ export namespace verifyInterlock {
       nullable: false;
       type: 'string';
     };
-    interlockType: {
-      displayName: 'InterlockType';
+    interlockId: {
+      displayName: 'InterlockId';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    passCount: {
-      displayName: 'PassCount';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    responseTimeMs: {
+      displayName: 'ResponseTimeMs';
+      multiplicity: false;
+      nullable: true;
       type: 'integer';
     };
-    relayLevel: {
-      displayName: 'RelayLevel';
+    result: {
+      displayName: 'Result';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -77,8 +95,8 @@ export namespace verifyInterlock {
       nullable: false;
       type: 'string';
     };
-    verificationId: {
-      displayName: 'VerificationId';
+    verificationMethod: {
+      displayName: 'VerificationMethod';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -92,32 +110,38 @@ export namespace verifyInterlock {
   };
 
   /**
-   * Record a safety interlock verification pass or failure for E-stop, over-pressure, over-temperature, gas detection, light curtain, or LOTO checks.
+   * Records the result of an interlock verification test including response time measurement and fail-safe confirmation.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly envelopeId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly failCount?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly failSafeConfirmed?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly interlockType: ActionParam.PrimitiveType<'string'>;
+    readonly interlockId: ActionParam.PrimitiveType<'string'>;
 
-    readonly passCount: ActionParam.PrimitiveType<'integer'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly relayLevel: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly responseTimeMs?: ActionParam.PrimitiveType<'integer'> | null;
+
+    readonly result: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly verificationId: ActionParam.PrimitiveType<'string'>;
+    readonly verificationMethod: ActionParam.PrimitiveType<'string'>;
 
     readonly verifiedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
   }
@@ -125,7 +149,7 @@ export namespace verifyInterlock {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Record a safety interlock verification pass or failure for E-stop, over-pressure, over-temperature, gas detection, light curtain, or LOTO checks.
+     * Records the result of an interlock verification test including response time measurement and fail-safe confirmation.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: verifyInterlock.Params,
@@ -140,31 +164,34 @@ export namespace verifyInterlock {
 }
 
 /**
- * Record a safety interlock verification pass or failure for E-stop, over-pressure, over-temperature, gas detection, light curtain, or LOTO checks.
+ * Records the result of an interlock verification test including response time measurement and fail-safe confirmation.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} [envelopeId]
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"integer">} [failCount]
+ * @param {ActionParam.PrimitiveType<"boolean">} [failSafeConfirmed]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} interlockType
- * @param {ActionParam.PrimitiveType<"integer">} passCount
- * @param {ActionParam.PrimitiveType<"string">} relayLevel
+ * @param {ActionParam.PrimitiveType<"string">} interlockId
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} [responseTimeMs]
+ * @param {ActionParam.PrimitiveType<"string">} result
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"string">} verificationId
+ * @param {ActionParam.PrimitiveType<"string">} verificationMethod
  * @param {ActionParam.PrimitiveType<"timestamp">} [verifiedAt]
  */
 export interface verifyInterlock extends ActionDefinition<verifyInterlock.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'verifyInterlock';
-    description: 'Record a safety interlock verification pass or failure for E-stop, over-pressure, over-temperature, gas detection, light curtain, or LOTO checks.';
-    displayName: 'Verify Safety Interlock';
+    description: 'Records the result of an interlock verification test including response time measurement and fail-safe confirmation.';
+    displayName: 'Verify Interlock';
     modifiedEntities: {
       InterlockVerificationRecord: {
         created: true;
