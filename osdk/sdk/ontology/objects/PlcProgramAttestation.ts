@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { IoPointRegistry } from './IoPointRegistry.js';
+import type { InterlockVerificationRecord } from './InterlockVerificationRecord.js';
 import type { SilenSeigyoReview } from './SilenSeigyoReview.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -18,38 +19,48 @@ import type {
 
 export namespace PlcProgramAttestation {
   export type PropertyKeys =
-    | 'attestationId'
+    | 'attestationDigest'
     | 'attestedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isVerified'
-    | 'programName'
-    | 'reviewId'
-    | 'runtimeVersion'
-    | 'structuredTextSource'
+    | 'ontologyVerificationState'
+    | 'programDigest'
+    | 'repositoryAnchorId'
+    | 'runtimeTarget'
+    | 'safetyClass'
+    | 'sourceCommit'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly ioPoints: IoPointRegistry.ObjectSet;
+    readonly attestingProgram: $SingleLinkAccessor<IoPointRegistry>;
     readonly reviewingRecord: $SingleLinkAccessor<SilenSeigyoReview>;
+    readonly verificationRecords: InterlockVerificationRecord.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AttestationId'
+     *   display name: 'AttestationDigest'
      */
-    readonly attestationId: $PropType['string'];
+    readonly attestationDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'AttestedAt'
      */
     readonly attestedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -65,6 +76,12 @@ export namespace PlcProgramAttestation {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -77,33 +94,39 @@ export namespace PlcProgramAttestation {
     /**
      *   property status: active
      *
-     *   display name: 'IsVerified'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isVerified: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProgramName'
+     *   display name: 'ProgramDigest'
      */
-    readonly programName: $PropType['string'] | undefined;
+    readonly programDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReviewId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly reviewId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RuntimeVersion'
+     *   display name: 'RuntimeTarget'
      */
-    readonly runtimeVersion: $PropType['string'] | undefined;
+    readonly runtimeTarget: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StructuredTextSource'
+     *   display name: 'SafetyClass'
      */
-    readonly structuredTextSource: $PropType['string'] | undefined;
+    readonly safetyClass: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SourceCommit'
+     */
+    readonly sourceCommit: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,16 +160,16 @@ export interface PlcProgramAttestation extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'PlcProgramAttestation';
-  primaryKeyApiName: 'attestationId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: PlcProgramAttestation.ObjectSet;
     props: PlcProgramAttestation.Props;
     linksType: PlcProgramAttestation.Links;
     strictProps: PlcProgramAttestation.StrictProps;
-    requiredProps: 'attestationId';
+    requiredProps: 'entityId';
     apiName: 'PlcProgramAttestation';
-    description: 'Attestation record for a PLC logic program verified under the seigyo charter, covering OpenPLC L1 runtime and structured text source provenance.';
+    description: 'Signed attestation record binding a PLC logic program to its source repository, build digest, and safety classification under ADR-2606111000.';
     displayName: 'PLC Program Attestation';
     icon: {
       type: 'blueprint';
@@ -155,31 +178,38 @@ export interface PlcProgramAttestation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      ioPoints: $ObjectMetadata.Link<IoPointRegistry, true>;
+      attestingProgram: $ObjectMetadata.Link<IoPointRegistry, false>;
       reviewingRecord: $ObjectMetadata.Link<SilenSeigyoReview, false>;
+      verificationRecords: $ObjectMetadata.Link<InterlockVerificationRecord, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'attestationId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AttestationId'
+       *   display name: 'AttestationDigest'
        */
-      attestationId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      attestationDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'AttestedAt'
        */
       attestedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -195,6 +225,12 @@ export interface PlcProgramAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -207,33 +243,39 @@ export interface PlcProgramAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsVerified'
+       *   display name: 'OntologyVerificationState'
        */
-      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProgramName'
+       *   display name: 'ProgramDigest'
        */
-      programName: $PropertyDef<'string', 'nullable', 'single'>;
+      programDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReviewId'
+       *   display name: 'RepositoryAnchorId'
        */
-      reviewId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RuntimeVersion'
+       *   display name: 'RuntimeTarget'
        */
-      runtimeVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      runtimeTarget: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StructuredTextSource'
+       *   display name: 'SafetyClass'
        */
-      structuredTextSource: $PropertyDef<'string', 'nullable', 'single'>;
+      safetyClass: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SourceCommit'
+       */
+      sourceCommit: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -249,7 +291,7 @@ export interface PlcProgramAttestation extends $ObjectTypeDefinition {
     };
     rid: 'ri.PlcProgramAttestation';
     status: 'ACTIVE';
-    titleProperty: 'attestationId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -259,7 +301,7 @@ export const PlcProgramAttestation = {
   type: 'object',
   apiName: 'PlcProgramAttestation',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'attestationId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.PlcProgramAttestation',

@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { TelemetryAggregateRecord } from './TelemetryAggregateRecord.js';
-import type { InterlockVerificationRecord } from './InterlockVerificationRecord.js';
+import type { IoPointRegistry } from './IoPointRegistry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,32 +17,32 @@ import type {
 
 export namespace SetpointEnvelope {
   export type PropertyKeys =
-    | 'aggregateId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'envelopeId'
+    | 'entityId'
+    | 'envelopeDigest'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isSafetyBounded'
     | 'issuedAt'
-    | 'maxSetpoint'
-    | 'minSetpoint'
-    | 'processVariable'
+    | 'ontologyVerificationState'
+    | 'pidTuningSet'
+    | 'repositoryAnchorId'
+    | 'targetCell'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly constrainedVerifications: InterlockVerificationRecord.ObjectSet;
-    readonly telemetrySource: $SingleLinkAccessor<TelemetryAggregateRecord>;
+    readonly targetPoints: IoPointRegistry.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AggregateId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly aggregateId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -59,9 +58,15 @@ export namespace SetpointEnvelope {
     /**
      *   property status: active
      *
-     *   display name: 'EnvelopeId'
+     *   display name: 'EntityId'
      */
-    readonly envelopeId: $PropType['string'];
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'EnvelopeDigest'
+     */
+    readonly envelopeDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -77,33 +82,33 @@ export namespace SetpointEnvelope {
     /**
      *   property status: active
      *
-     *   display name: 'IsSafetyBounded'
-     */
-    readonly isSafetyBounded: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'IssuedAt'
      */
     readonly issuedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MaxSetpoint'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly maxSetpoint: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MinSetpoint'
+     *   display name: 'PidTuningSet'
      */
-    readonly minSetpoint: $PropType['double'] | undefined;
+    readonly pidTuningSet: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProcessVariable'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly processVariable: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetCell'
+     */
+    readonly targetCell: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,16 +142,16 @@ export interface SetpointEnvelope extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'SetpointEnvelope';
-  primaryKeyApiName: 'envelopeId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: SetpointEnvelope.ObjectSet;
     props: SetpointEnvelope.Props;
     linksType: SetpointEnvelope.Links;
     strictProps: SetpointEnvelope.StrictProps;
-    requiredProps: 'envelopeId';
+    requiredProps: 'entityId';
     apiName: 'SetpointEnvelope';
-    description: 'Envelope defining acceptable setpoint ranges for a controlled process variable, bounded by safety limits.';
+    description: 'Governed envelope carrying validated setpoint values from L3 recipe orchestration down to L1 PLC execution, with execution mode binding.';
     displayName: 'Setpoint Envelope';
     icon: {
       type: 'blueprint';
@@ -155,25 +160,24 @@ export interface SetpointEnvelope extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      constrainedVerifications: $ObjectMetadata.Link<InterlockVerificationRecord, true>;
-      telemetrySource: $ObjectMetadata.Link<TelemetryAggregateRecord, false>;
+      targetPoints: $ObjectMetadata.Link<IoPointRegistry, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'envelopeId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AggregateId'
+       *   display name: 'CanonicalTargetId'
        */
-      aggregateId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -189,9 +193,15 @@ export interface SetpointEnvelope extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EnvelopeId'
+       *   display name: 'EntityId'
        */
-      envelopeId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EnvelopeDigest'
+       */
+      envelopeDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,33 +217,33 @@ export interface SetpointEnvelope extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsSafetyBounded'
-       */
-      isSafetyBounded: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'IssuedAt'
        */
       issuedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MaxSetpoint'
+       *   display name: 'OntologyVerificationState'
        */
-      maxSetpoint: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MinSetpoint'
+       *   display name: 'PidTuningSet'
        */
-      minSetpoint: $PropertyDef<'double', 'nullable', 'single'>;
+      pidTuningSet: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProcessVariable'
+       *   display name: 'RepositoryAnchorId'
        */
-      processVariable: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetCell'
+       */
+      targetCell: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -249,7 +259,7 @@ export interface SetpointEnvelope extends $ObjectTypeDefinition {
     };
     rid: 'ri.SetpointEnvelope';
     status: 'ACTIVE';
-    titleProperty: 'envelopeId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -259,7 +269,7 @@ export const SetpointEnvelope = {
   type: 'object',
   apiName: 'SetpointEnvelope',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'envelopeId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.SetpointEnvelope',

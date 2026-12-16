@@ -1,10 +1,10 @@
 {
   "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-seigyo-v1",
   "ontologyApiName": "cloudItonamiAppItonamiSeigyo",
-  "ontologySha256": "e97f6428698215c6eefb82e6a041b00db222239d3a1b6ff985f9ba40a4509da9",
-  "ontologyMetadataSha256": "d9021b2c09a44f950d5566e11532a32298e31860e26a1128a06fbdcfd1462daf",
-  "sdkTreeSha256": "8d78cd340371ac4e75969122603152535e0e603d3d2ef9f6e6e7dabe8f65eccd",
-  "fileCount": 20,
+  "ontologySha256": "65015b7728e4c0d00250f475260e0cb77b9fbdbc5cbceefdba0717783bfc1f7a",
+  "ontologyMetadataSha256": "9c6b4fbb4cfef9952ac2c237e392cbe8f551057469b97b6d48258daebbdd4c52",
+  "sdkTreeSha256": "289b4fffe0df7f0aa9108fac273eac8396c53bb7762ff41172dbbb05c7ac6a8d",
+  "fileCount": 22,
   "files": [
     {
       "path": "sdk/OntologyMetadata.ts",
@@ -12,7 +12,7 @@
     },
     {
       "path": "sdk/index.ts",
-      "sha256": "7d6dd3c88f3180bb2661ab5229a011c8c18cf1c461e3e0bffd6381e1df265000"
+      "sha256": "7107af4253811c7eff0644a24e50dc2f954064d973c4e09ff456b94d95dfa171"
     },
     {
       "path": "sdk/ontology/actions.ts",
@@ -20,27 +20,27 @@
     },
     {
       "path": "sdk/ontology/actions/attestPlcProgram.ts",
-      "sha256": "4cb2039ba17124db3a73a43729b8277bf7015fc1ae6e9d5bbef87d271cedce0c"
+      "sha256": "e215bc7376e5f465a63033d610f30573b4683a3dd88e6b735c2abd88723fdde4"
     },
     {
       "path": "sdk/ontology/actions/collectTelemetryAggregate.ts",
-      "sha256": "65f2f34c76799dc64f1056bd5dd08d086dc0b4a702443ec3298cac136b8d3d08"
+      "sha256": "fa696454c33f22097e8e5d50a194d222e06bc85e36c7ee7c2617c051cd3dd3da"
     },
     {
       "path": "sdk/ontology/actions/conductSilenReview.ts",
-      "sha256": "c362b472de44b6c912486f6cd806afb416605c779217915b0c6cfebb9a8bf67d"
+      "sha256": "ba1781716ad02e5bafb852d4bf84e8dec3f37612c0a7006cc638738e189c4a9e"
     },
     {
       "path": "sdk/ontology/actions/issueSetpointEnvelope.ts",
-      "sha256": "b241c193fcbdf38e230116c2d5d322eb4a2e64203b9236f53a81bb06a441b808"
+      "sha256": "86537eafdb08b10b8a2602fae107a6f3abc8e982b5ace48daa1b8415e864a279"
     },
     {
       "path": "sdk/ontology/actions/registerIoPoint.ts",
-      "sha256": "5078c14eee0514047cf17f2bb45c9f868eb83fd69e2aae3ed1d542645bda2cca"
+      "sha256": "07a68e51f1991ae00ce770020f1c79cee67c4563eadee2fb7b06ebbe8056f072"
     },
     {
       "path": "sdk/ontology/actions/verifyInterlock.ts",
-      "sha256": "49953abad2b4a0c1d8c5941a2c2ab232e49bec6a9d2a9c6197739d41015ba5f0"
+      "sha256": "20485ba5bb5de5d21e1b78ff7e259452257de85d576bc6f8a2de5f581baa8c16"
     },
     {
       "path": "sdk/ontology/agents.ts",
@@ -52,35 +52,43 @@
     },
     {
       "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
-      "sha256": "4511e939087ca0757bfe2637f79cc532728ad15bd95cd87ab8eceb39f6f327e7"
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
     },
     {
       "path": "sdk/ontology/objects.ts",
-      "sha256": "4da8c3383bdc9690b3606950ac8572c7b311133285bd10f7f5efdf3621c9d1ac"
+      "sha256": "9458158442bbbe1c65ddaa245e9612b08e5a8741bfd41ec191f3f2166b14cc6b"
     },
     {
       "path": "sdk/ontology/objects/InterlockVerificationRecord.ts",
-      "sha256": "ab24175225dbd66b862e5a7dadbde173fa836842cab9a5aecc76d54be18cceae"
+      "sha256": "d51483945978f3dae8efda8aac7b75963ca74428d0f8860d7d00a47a4a694e80"
     },
     {
       "path": "sdk/ontology/objects/IoPointRegistry.ts",
-      "sha256": "c8d02165f75fabc3c29327add8d7ec6f999974c9725d37fe703e098eb152ac7c"
+      "sha256": "2ab36be94d43acd949bd1e42204d18062f378acafe3b2d684d584bba72015125"
     },
     {
       "path": "sdk/ontology/objects/PlcProgramAttestation.ts",
-      "sha256": "81d2537239b0796927ab76b3f5359720576a0756488be34b47edfb5b835e4f4f"
+      "sha256": "d01803b3580cf2bc94d2d4558e007d4d1f594291a41a1229cd8c9aec757829ca"
+    },
+    {
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "7aba2c553072eca2dfd1648209a1e34381fe1d166c94766c0d69471366027e06"
+    },
+    {
+      "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
+      "sha256": "535800f9a74fbb5612f6bb9de8ef681b7d7b8cbd017c5f7ee34413bba72c958b"
     },
     {
       "path": "sdk/ontology/objects/SetpointEnvelope.ts",
-      "sha256": "44c8c6f2fbb77436adf37d1142f7abb7c6f451fd7e5ecf8dfb07994e2da43757"
+      "sha256": "649e5106cb021680fb8efba9d9ab8c953d500d9556b4524735edd3eb436c49bb"
     },
     {
       "path": "sdk/ontology/objects/SilenSeigyoReview.ts",
-      "sha256": "0f775b8a5da4d0d7d00b3a9b141c40dc1adc6aa9aff5744762c9b9f06dc20265"
+      "sha256": "026ddda9cf846c06dd198e29553f819897202aa4ea224a07fa55e0d1170c6d90"
     },
     {
       "path": "sdk/ontology/objects/TelemetryAggregateRecord.ts",
-      "sha256": "0da37914d8974d820b9f50aff578ea4c694b5822d08bbdc05034e5ee15fb80d1"
+      "sha256": "c6982164d2365b805bf463410bff961f4f5e0a6f61aa25ee8aaacf1c040c3f21"
     },
     {
       "path": "sdk/ontology/queries.ts",

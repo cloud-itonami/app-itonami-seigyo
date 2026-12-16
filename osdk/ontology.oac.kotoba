@@ -6,117 +6,137 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-seigyo")
   (:iri-base "https://itonami.cloud/ns/seigyo-industrial-control#")
-
-  (class :seigyo-industrial-control/PlcProgramAttestation
-    (:extends [:kotoba/Resource])
-    (:implements [:seigyo-industrial-control/DomainGovernedArtifact])
-    (:primary-key :seigyo-industrial-control/attestationId)
-    (:required [:seigyo-industrial-control/attestationId :seigyo-industrial-control/programName :seigyo-industrial-control/runtimeVersion :seigyo-industrial-control/structuredTextSource :seigyo-industrial-control/attestedAt :seigyo-industrial-control/isVerified :seigyo-industrial-control/reviewId])
-    (:invariant "No LLM inference, Murakumo reasoning, or koto-based logic may participate in any safety interlock decision path.")
-    (:meaning "Absolute safety invariant enforcing that all interlocks (E-stop, over-pressure, over-temperature, gas detection, light curtain, LOTO) are im"))
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :seigyo-industrial-control/IoPointRegistry
     (:extends [:kotoba/Resource])
-    (:implements [:seigyo-industrial-control/DomainGovernedArtifact])
-    (:primary-key :seigyo-industrial-control/pointId)
-    (:required [:seigyo-industrial-control/pointId :seigyo-industrial-control/pointName :seigyo-industrial-control/pointType :seigyo-industrial-control/address :seigyo-industrial-control/isHardwired :seigyo-industrial-control/registeredAt :seigyo-industrial-control/attestationId :seigyo-industrial-control/verificationId])
-    (:invariant "Every PlcProgramAttestation must reference a structured text source and an OpenPLC runtime version; unattested programs are rejected at impo")
-    (:meaning "Ensures every PLC program, SCADA project, and runtime artifact carries a verifiable attestation chain from source to deployment."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :seigyo-industrial-control/entityId)
+    (:required [:seigyo-industrial-control/entityId :seigyo-industrial-control/pointAddress :seigyo-industrial-control/pointType :seigyo-industrial-control/engineeringUnit :seigyo-industrial-control/rangeLow :seigyo-industrial-control/rangeHigh :seigyo-industrial-control/calibrationDue])
+    (:invariant "Safety interlock logic must never be bypassed; any interlock verification failure blocks setpoint envelope issuance and requires SIL review")
+    (:meaning "governor"))
+
+  (class :seigyo-industrial-control/PlcProgramAttestation
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :seigyo-industrial-control/entityId)
+    (:required [:seigyo-industrial-control/entityId :seigyo-industrial-control/programDigest :seigyo-industrial-control/sourceCommit :seigyo-industrial-control/safetyClass :seigyo-industrial-control/attestedAt :seigyo-industrial-control/attestationDigest :seigyo-industrial-control/runtimeTarget])
+    (:invariant "Every PLC program attestation must carry a valid attestationDigest that binds it to the validation envelope; orphaned attestations without m")
+    (:meaning "validator"))
 
   (class :seigyo-industrial-control/InterlockVerificationRecord
     (:extends [:kotoba/Resource])
-    (:implements [:seigyo-industrial-control/DomainGovernedArtifact])
-    (:primary-key :seigyo-industrial-control/verificationId)
-    (:required [:seigyo-industrial-control/verificationId :seigyo-industrial-control/interlockType :seigyo-industrial-control/relayLevel :seigyo-industrial-control/passCount :seigyo-industrial-control/failCount :seigyo-industrial-control/verifiedAt :seigyo-industrial-control/envelopeId])
-    (:invariant "Any telemetry or setpoint operation must reference an IoPointRegistry entry with isHardwired=true for safety-critical paths.")
-    (:meaning "Enforces the ISA-95 L0–L2 boundary by restricting fieldbus interactions to registered I/O points only."))
-
-  (class :seigyo-industrial-control/TelemetryAggregateRecord
-    (:extends [:kotoba/Resource])
-    (:implements [:seigyo-industrial-control/DomainGovernedArtifact])
-    (:primary-key :seigyo-industrial-control/aggregateId)
-    (:required [:seigyo-industrial-control/aggregateId :seigyo-industrial-control/sourceSystem :seigyo-industrial-control/sampleCount :seigyo-industrial-control/meanValue :seigyo-industrial-control/stdDeviation :seigyo-industrial-control/collectedAt])
-    (:invariant "SilenSeigyoReview.isApproved must be true before any PlcProgramAttestation.isVerified can transition from false to true.")
-    (:meaning "Gates control-layer changes through a silent review process that prohibits automated inference from modifying safety logic."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :seigyo-industrial-control/entityId)
+    (:required [:seigyo-industrial-control/entityId :seigyo-industrial-control/interlockId :seigyo-industrial-control/verificationMethod :seigyo-industrial-control/result :seigyo-industrial-control/verifiedAt :seigyo-industrial-control/responseTimeMs :seigyo-industrial-control/failSafeConfirmed])
+    (:invariant "Green-Cross ADR-2608130100 egress posture must be explicitly set to false by default; any egressPermitted=true requires a separate authorize")
+    (:meaning "filter"))
 
   (class :seigyo-industrial-control/SetpointEnvelope
     (:extends [:kotoba/Resource])
-    (:implements [:seigyo-industrial-control/DomainGovernedArtifact])
-    (:primary-key :seigyo-industrial-control/envelopeId)
-    (:required [:seigyo-industrial-control/envelopeId :seigyo-industrial-control/processVariable :seigyo-industrial-control/minSetpoint :seigyo-industrial-control/maxSetpoint :seigyo-industrial-control/isSafetyBounded :seigyo-industrial-control/issuedAt :seigyo-industrial-control/aggregateId])
-    (:invariant "SetpointEnvelope.isSafetyBounded must be true for any envelope linked to an InterlockVerificationRecord.")
-    (:meaning "Ensures all process variable setpoints remain within hardwired safety bounds defined by the SetpointEnvelope."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :seigyo-industrial-control/entityId)
+    (:required [:seigyo-industrial-control/entityId :seigyo-industrial-control/envelopeDigest :seigyo-industrial-control/issuedAt :seigyo-industrial-control/targetCell :seigyo-industrial-control/pidTuningSet])
+    (:invariant "An I/O point whose calibrationDue timestamp has passed must be excluded from telemetry aggregation and setpoint issuance until recalibration")
+    (:meaning "validator"))
+
+  (class :seigyo-industrial-control/TelemetryAggregateRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :seigyo-industrial-control/entityId)
+    (:required [:seigyo-industrial-control/entityId :seigyo-industrial-control/aggregateWindowStart :seigyo-industrial-control/aggregateWindowEnd :seigyo-industrial-control/sampleCount :seigyo-industrial-control/meanValue :seigyo-industrial-control/stdDeviation :seigyo-industrial-control/alarmEventCount])
+    (:invariant "No PLC program attestation may transition to active execution status unless a SilenSeigyoReview with outcome 'Approved' exists for the artif")
+    (:meaning "governor"))
 
   (class :seigyo-industrial-control/SilenSeigyoReview
     (:extends [:kotoba/Resource])
-    (:implements [:seigyo-industrial-control/DomainGovernedArtifact])
-    (:primary-key :seigyo-industrial-control/reviewId)
-    (:required [:seigyo-industrial-control/reviewId :seigyo-industrial-control/reviewerName :seigyo-industrial-control/scope :seigyo-industrial-control/findingsCount :seigyo-industrial-control/isApproved :seigyo-industrial-control/reviewedAt])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :seigyo-industrial-control/entityId)
+    (:required [:seigyo-industrial-control/entityId :seigyo-industrial-control/reviewScope :seigyo-industrial-control/reviewerId :seigyo-industrial-control/reviewedAt :seigyo-industrial-control/findingsCount :seigyo-industrial-control/criticalFindingsCount :seigyo-industrial-control/reviewOutcome])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "Review record for silent control-layer changes, ensuring no LLM or Murakumo inference touches safety-critical interlock logic."))
+    (:meaning "Safety Integrity Level review record for control layer artifacts, ensuring compliance with the seigyo safety charter and ADR governance gates."))
 
-  (relation :seigyo-industrial-control/plcProgramHasIoPoints
+  (relation :seigyo-industrial-control/ioPointAttestedBy
+    (:from :seigyo-industrial-control/IoPointRegistry)
+    (:to :seigyo-industrial-control/PlcProgramAttestation)
+    (:foreign-key :seigyo-industrial-control/entityId))
+
+  (relation :seigyo-industrial-control/interlockVerifiedBy
     (:from :seigyo-industrial-control/PlcProgramAttestation)
-    (:to :seigyo-industrial-control/IoPointRegistry)
-    (:foreign-key :seigyo-industrial-control/attestationId))
+    (:to :seigyo-industrial-control/InterlockVerificationRecord)
+    (:foreign-key :seigyo-industrial-control/entityId))
 
-  (relation :seigyo-industrial-control/interlockVerifiesIoPoint
-    (:from :seigyo-industrial-control/InterlockVerificationRecord)
+  (relation :seigyo-industrial-control/setpointIssuedTo
+    (:from :seigyo-industrial-control/SetpointEnvelope)
     (:to :seigyo-industrial-control/IoPointRegistry)
-    (:foreign-key :seigyo-industrial-control/verificationId))
+    (:foreign-key :seigyo-industrial-control/entityId))
 
-  (relation :seigyo-industrial-control/telemetryFeedsSetpoint
+  (relation :seigyo-industrial-control/telemetryFromPoint
     (:from :seigyo-industrial-control/TelemetryAggregateRecord)
-    (:to :seigyo-industrial-control/SetpointEnvelope)
-    (:foreign-key :seigyo-industrial-control/aggregateId))
+    (:to :seigyo-industrial-control/IoPointRegistry)
+    (:foreign-key :seigyo-industrial-control/entityId))
 
-  (relation :seigyo-industrial-control/reviewCoversPlcProgram
+  (relation :seigyo-industrial-control/reviewCoversArtifact
     (:from :seigyo-industrial-control/SilenSeigyoReview)
     (:to :seigyo-industrial-control/PlcProgramAttestation)
-    (:foreign-key :seigyo-industrial-control/reviewId))
+    (:foreign-key :seigyo-industrial-control/entityId))
 
-  (relation :seigyo-industrial-control/setpointConstrainsInterlock
-    (:from :seigyo-industrial-control/SetpointEnvelope)
-    (:to :seigyo-industrial-control/InterlockVerificationRecord)
-    (:foreign-key :seigyo-industrial-control/envelopeId))
+  (cross-relation :seigyo-industrial-control/seigyoIndustrialControlToRepositoryAnchor
+    (:from :seigyo-industrial-control/IoPointRegistry)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :seigyo-industrial-control/repositoryAnchorId))
 
-  (action :seigyo-industrial-control/attest-plc-program
-    (:target :seigyo-industrial-control/PlcProgramAttestation)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Create or update a PLC program attestation record, verifying OpenPLC runtime compatibility and structured text source integrity."))
+  (cross-relation :seigyo-industrial-control/seigyoIndustrialControlToCanonicalParent
+    (:from :seigyo-industrial-control/IoPointRegistry)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :seigyo-industrial-control/canonicalTargetId))
 
   (action :seigyo-industrial-control/register-io-point
     (:target :seigyo-industrial-control/IoPointRegistry)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Register a new field-level I/O point with its logical address, type classification, and hardwired safety relay status."))
+    (:meaning "Registers a new field-level I/O point into the control layer registry with calibration metadata and signal classification."))
+
+  (action :seigyo-industrial-control/attest-plc-program
+    (:target :seigyo-industrial-control/PlcProgramAttestation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Issues a signed attestation for a compiled PLC program, binding source commit, safety class, and runtime target under ADR governance."))
 
   (action :seigyo-industrial-control/verify-interlock
     (:target :seigyo-industrial-control/InterlockVerificationRecord)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Record a safety interlock verification pass or failure for E-stop, over-pressure, over-temperature, gas detection, light curtain, or LOTO checks."))
-
-  (action :seigyo-industrial-control/collect-telemetry-aggregate
-    (:target :seigyo-industrial-control/TelemetryAggregateRecord)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Aggregate telemetry samples from OpenPLC, FUXA, RapidSCADA, or OPC-UA sources into a single monitoring record."))
+    (:meaning "Records the result of an interlock verification test including response time measurement and fail-safe confirmation."))
 
   (action :seigyo-industrial-control/issue-setpoint-envelope
     (:target :seigyo-industrial-control/SetpointEnvelope)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Issue a new setpoint envelope defining acceptable process variable ranges bounded by hardwired safety limits."))
+    (:meaning "Issues a governed setpoint envelope from L3 recipe orchestration to the control layer with execution mode binding."))
+
+  (action :seigyo-industrial-control/collect-telemetry-aggregate
+    (:target :seigyo-industrial-control/TelemetryAggregateRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Aggregates telemetry samples from registered I/O points into a time-windowed record for monitoring and analysis."))
 
   (action :seigyo-industrial-control/conduct-silen-review
     (:target :seigyo-industrial-control/SilenSeigyoReview)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Initiate or complete a silent control-layer review ensuring no LLM or Murakumo inference touches safety-critical logic."))
+    (:meaning "Initiates and records a Safety Integrity Level review of control layer artifacts against the seigyo safety charter."))
 
 )

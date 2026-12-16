@@ -11,10 +11,10 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace attestPlcProgram {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    attestationId: {
-      displayName: 'AttestationId';
+    attestationDigest: {
+      displayName: 'AttestationDigest';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     attestedAt: {
@@ -22,6 +22,12 @@ export namespace attestPlcProgram {
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -35,6 +41,12 @@ export namespace attestPlcProgram {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -47,32 +59,38 @@ export namespace attestPlcProgram {
       nullable: false;
       type: 'string';
     };
-    isVerified: {
-      displayName: 'IsVerified';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    programName: {
-      displayName: 'ProgramName';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    reviewId: {
-      displayName: 'ReviewId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    runtimeVersion: {
-      displayName: 'RuntimeVersion';
+    programDigest: {
+      displayName: 'ProgramDigest';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    structuredTextSource: {
-      displayName: 'StructuredTextSource';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    runtimeTarget: {
+      displayName: 'RuntimeTarget';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    safetyClass: {
+      displayName: 'SafetyClass';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    sourceCommit: {
+      displayName: 'SourceCommit';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -92,30 +110,36 @@ export namespace attestPlcProgram {
   };
 
   /**
-   * Create or update a PLC program attestation record, verifying OpenPLC runtime compatibility and structured text source integrity.
+   * Issues a signed attestation for a compiled PLC program, binding source commit, safety class, and runtime target under ADR governance.
    */
   export interface Params {
-    readonly attestationId: ActionParam.PrimitiveType<'string'>;
+    readonly attestationDigest?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly attestedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isVerified?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly programName: ActionParam.PrimitiveType<'string'>;
+    readonly programDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly reviewId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly runtimeVersion: ActionParam.PrimitiveType<'string'>;
+    readonly runtimeTarget?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly structuredTextSource: ActionParam.PrimitiveType<'string'>;
+    readonly safetyClass: ActionParam.PrimitiveType<'string'>;
+
+    readonly sourceCommit: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +149,7 @@ export namespace attestPlcProgram {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Create or update a PLC program attestation record, verifying OpenPLC runtime compatibility and structured text source integrity.
+     * Issues a signed attestation for a compiled PLC program, binding source commit, safety class, and runtime target under ADR governance.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: attestPlcProgram.Params,
@@ -140,30 +164,33 @@ export namespace attestPlcProgram {
 }
 
 /**
- * Create or update a PLC program attestation record, verifying OpenPLC runtime compatibility and structured text source integrity.
+ * Issues a signed attestation for a compiled PLC program, binding source commit, safety class, and runtime target under ADR governance.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} attestationId
+ * @param {ActionParam.PrimitiveType<"string">} [attestationDigest]
  * @param {ActionParam.PrimitiveType<"timestamp">} [attestedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isVerified]
- * @param {ActionParam.PrimitiveType<"string">} programName
- * @param {ActionParam.PrimitiveType<"string">} [reviewId]
- * @param {ActionParam.PrimitiveType<"string">} runtimeVersion
- * @param {ActionParam.PrimitiveType<"string">} structuredTextSource
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} programDigest
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [runtimeTarget]
+ * @param {ActionParam.PrimitiveType<"string">} safetyClass
+ * @param {ActionParam.PrimitiveType<"string">} sourceCommit
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface attestPlcProgram extends ActionDefinition<attestPlcProgram.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'attestPlcProgram';
-    description: 'Create or update a PLC program attestation record, verifying OpenPLC runtime compatibility and structured text source integrity.';
+    description: 'Issues a signed attestation for a compiled PLC program, binding source commit, safety class, and runtime target under ADR governance.';
     displayName: 'Attest PLC Program';
     modifiedEntities: {
       PlcProgramAttestation: {

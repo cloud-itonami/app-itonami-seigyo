@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,101 +34,147 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-seigyo under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
-
-export const objPlcProgramAttestation = defineObject({
-  apiName: "PlcProgramAttestation",
-  displayName: "PLC Program Attestation",
-  pluralDisplayName: "PLC Program Attestations",
-  description: "Attestation record for a PLC logic program verified under the seigyo charter, covering OpenPLC L1 runtime and structured text source provenance.",
-  primaryKeyPropertyApiName: "attestationId",
-  titlePropertyApiName: "attestationId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    attestationId: str(),
-    programName: str(),
-    runtimeVersion: str(),
-    structuredTextSource: str(),
-    attestedAt: ts(),
-    isVerified: bool(),
-    reviewId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
 
 export const objIoPointRegistry = defineObject({
   apiName: "IoPointRegistry",
   displayName: "I/O Point Registry",
   pluralDisplayName: "I/O Point Registrys",
-  description: "Registry of field-level I/O points across the control layer, mapping physical sensors and actuators to logical addresses.",
-  primaryKeyPropertyApiName: "pointId",
-  titlePropertyApiName: "pointId",
+  description: "Canonical registry of field-level I/O points across all manufacturing cells, binding physical sensors and actuators to control logic addresses.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    pointId: str(),
-    pointName: str(),
+    entityId: str(),
+    pointAddress: str(),
     pointType: str(),
-    address: str(),
-    isHardwired: bool(),
-    registeredAt: ts(),
-    attestationId: str(),
-    verificationId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    engineeringUnit: str(),
+    rangeLow: dbl(),
+    rangeHigh: dbl(),
+    calibrationDue: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objPlcProgramAttestation = defineObject({
+  apiName: "PlcProgramAttestation",
+  displayName: "PLC Program Attestation",
+  pluralDisplayName: "PLC Program Attestations",
+  description: "Signed attestation record binding a PLC logic program to its source repository, build digest, and safety classification under ADR-2606111000.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    programDigest: str(),
+    sourceCommit: str(),
+    safetyClass: str(),
+    attestedAt: ts(),
+    attestationDigest: str(),
+    runtimeTarget: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -135,46 +184,25 @@ export const objInterlockVerificationRecord = defineObject({
   apiName: "InterlockVerificationRecord",
   displayName: "Interlock Verification Record",
   pluralDisplayName: "Interlock Verification Records",
-  description: "Record of safety interlock verification covering E-stop, over-pressure, over-temperature, gas detection, light curtain, and LOTO checks.",
-  primaryKeyPropertyApiName: "verificationId",
-  titlePropertyApiName: "verificationId",
+  description: "Verification record confirming that safety interlock logic has been tested and passed under the ABSOLUTE safety invariant of ADR-2606111000 §3.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    verificationId: str(),
-    interlockType: str(),
-    relayLevel: str(),
-    passCount: int(),
-    failCount: int(),
+    entityId: str(),
+    interlockId: str(),
+    verificationMethod: str(),
+    result: str(),
     verifiedAt: ts(),
-    envelopeId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objTelemetryAggregateRecord = defineObject({
-  apiName: "TelemetryAggregateRecord",
-  displayName: "Telemetry Aggregate Record",
-  pluralDisplayName: "Telemetry Aggregate Records",
-  description: "Aggregated telemetry data from field devices and SCADA systems, used for process monitoring and PID loop tuning.",
-  primaryKeyPropertyApiName: "aggregateId",
-  titlePropertyApiName: "aggregateId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    aggregateId: str(),
-    sourceSystem: str(),
-    sampleCount: int(),
-    meanValue: dbl(),
-    stdDeviation: dbl(),
-    collectedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    responseTimeMs: int(),
+    failSafeConfirmed: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -184,22 +212,51 @@ export const objSetpointEnvelope = defineObject({
   apiName: "SetpointEnvelope",
   displayName: "Setpoint Envelope",
   pluralDisplayName: "Setpoint Envelopes",
-  description: "Envelope defining acceptable setpoint ranges for a controlled process variable, bounded by safety limits.",
-  primaryKeyPropertyApiName: "envelopeId",
-  titlePropertyApiName: "envelopeId",
+  description: "Governed envelope carrying validated setpoint values from L3 recipe orchestration down to L1 PLC execution, with execution mode binding.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    envelopeId: str(),
-    processVariable: str(),
-    minSetpoint: dbl(),
-    maxSetpoint: dbl(),
-    isSafetyBounded: bool(),
+    entityId: str(),
+    envelopeDigest: str(),
     issuedAt: ts(),
-    aggregateId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    targetCell: str(),
+    pidTuningSet: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objTelemetryAggregateRecord = defineObject({
+  apiName: "TelemetryAggregateRecord",
+  displayName: "Telemetry Aggregate Record",
+  pluralDisplayName: "Telemetry Aggregate Records",
+  description: "Aggregated telemetry data window from field devices, used for process monitoring, anomaly detection, and control loop performance analysis.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    aggregateWindowStart: ts(),
+    aggregateWindowEnd: ts(),
+    sampleCount: int(),
+    meanValue: dbl(),
+    stdDeviation: dbl(),
+    alarmEventCount: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -207,41 +264,45 @@ export const objSetpointEnvelope = defineObject({
 
 export const objSilenSeigyoReview = defineObject({
   apiName: "SilenSeigyoReview",
-  displayName: "Silent Seigyo Review",
-  pluralDisplayName: "Silent Seigyo Reviews",
-  description: "Review record for silent control-layer changes, ensuring no LLM or Murakumo inference touches safety-critical interlock logic.",
-  primaryKeyPropertyApiName: "reviewId",
-  titlePropertyApiName: "reviewId",
+  displayName: "SIL Seigyo Review",
+  pluralDisplayName: "SIL Seigyo Reviews",
+  description: "Safety Integrity Level review record for control layer artifacts, ensuring compliance with the seigyo safety charter and ADR governance gates.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    reviewId: str(),
-    reviewerName: str(),
-    scope: str(),
-    findingsCount: int(),
-    isApproved: bool(),
+    entityId: str(),
+    reviewScope: str(),
+    reviewerId: str(),
     reviewedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    findingsCount: int(),
+    criticalFindingsCount: int(),
+    reviewOutcome: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkPlcProgramHasIoPoints = defineLink({
-  apiName: "plcProgramHasIoPoints",
+export const linkIoPointAttestedBy = defineLink({
+  apiName: "ioPointAttestedBy",
   one: {
-    object: objPlcProgramAttestation,
+    object: objIoPointRegistry,
     metadata: {
-      apiName: "ioPoints",
-      displayName: "ioPoints",
-      pluralDisplayName: "ioPoints",
+      apiName: "attestedPoints",
+      displayName: "attestedPoints",
+      pluralDisplayName: "attestedPoints",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objIoPointRegistry,
+    object: objPlcProgramAttestation,
     metadata: {
       apiName: "attestingProgram",
       displayName: "attestingProgram",
@@ -249,63 +310,86 @@ export const linkPlcProgramHasIoPoints = defineLink({
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "attestationId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkInterlockVerifiesIoPoint = defineLink({
-  apiName: "interlockVerifiesIoPoint",
+export const linkInterlockVerifiedBy = defineLink({
+  apiName: "interlockVerifiedBy",
   one: {
+    object: objPlcProgramAttestation,
+    metadata: {
+      apiName: "verificationRecords",
+      displayName: "verificationRecords",
+      pluralDisplayName: "verificationRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
     object: objInterlockVerificationRecord,
     metadata: {
-      apiName: "verifiedPoints",
-      displayName: "verifiedPoints",
-      pluralDisplayName: "verifiedPoints",
+      apiName: "verifiedProgram",
+      displayName: "verifiedProgram",
+      pluralDisplayName: "verifiedProgram",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkSetpointIssuedTo = defineLink({
+  apiName: "setpointIssuedTo",
+  one: {
+    object: objSetpointEnvelope,
+    metadata: {
+      apiName: "targetPoints",
+      displayName: "targetPoints",
+      pluralDisplayName: "targetPoints",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objIoPointRegistry,
     metadata: {
-      apiName: "verifyingRecord",
-      displayName: "verifyingRecord",
-      pluralDisplayName: "verifyingRecord",
+      apiName: "issuingEnvelope",
+      displayName: "issuingEnvelope",
+      pluralDisplayName: "issuingEnvelope",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "verificationId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkTelemetryFeedsSetpoint = defineLink({
-  apiName: "telemetryFeedsSetpoint",
+export const linkTelemetryFromPoint = defineLink({
+  apiName: "telemetryFromPoint",
   one: {
     object: objTelemetryAggregateRecord,
     metadata: {
-      apiName: "setpointEnvelopes",
-      displayName: "setpointEnvelopes",
-      pluralDisplayName: "setpointEnvelopes",
+      apiName: "sourcePoints",
+      displayName: "sourcePoints",
+      pluralDisplayName: "sourcePoints",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objSetpointEnvelope,
+    object: objIoPointRegistry,
     metadata: {
-      apiName: "telemetrySource",
-      displayName: "telemetrySource",
-      pluralDisplayName: "telemetrySource",
+      apiName: "contributingAggregate",
+      displayName: "contributingAggregate",
+      pluralDisplayName: "contributingAggregate",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "aggregateId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkReviewCoversPlcProgram = defineLink({
-  apiName: "reviewCoversPlcProgram",
+export const linkReviewCoversArtifact = defineLink({
+  apiName: "reviewCoversArtifact",
   one: {
     object: objSilenSeigyoReview,
     metadata: {
-      apiName: "reviewedPrograms",
-      displayName: "reviewedPrograms",
-      pluralDisplayName: "reviewedPrograms",
+      apiName: "reviewedArtifacts",
+      displayName: "reviewedArtifacts",
+      pluralDisplayName: "reviewedArtifacts",
       visibility: "NORMAL",
     },
   },
@@ -318,43 +402,66 @@ export const linkReviewCoversPlcProgram = defineLink({
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "reviewId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkSetpointConstrainsInterlock = defineLink({
-  apiName: "setpointConstrainsInterlock",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "seigyoIndustrialControlToRepositoryAnchor",
   one: {
-    object: objSetpointEnvelope,
+    object: extRepositoryAnchor as unknown as ObjectType,
     metadata: {
-      apiName: "constrainedVerifications",
-      displayName: "constrainedVerifications",
-      pluralDisplayName: "constrainedVerifications",
+      apiName: "seigyoIndustrialControlGovernedRecords",
+      displayName: "seigyoIndustrialControlGovernedRecords",
+      pluralDisplayName: "seigyoIndustrialControlGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objInterlockVerificationRecord,
+    object: objIoPointRegistry,
     metadata: {
-      apiName: "constrainingEnvelope",
-      displayName: "constrainingEnvelope",
-      pluralDisplayName: "constrainingEnvelope",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "envelopeId",
+  manyForeignKeyProperty: "repositoryAnchorId",
 });
 
-export const actionAttestPlcProgram = defineCreateObjectAction({
-  objectType: objPlcProgramAttestation,
-  apiName: "attest-plc-program",
-  displayName: "Attest PLC Program",
-  description: "Create or update a PLC program attestation record, verifying OpenPLC runtime compatibility and structured text source integrity.",
+export const linkToCanonicalParent = defineLink({
+  apiName: "seigyoIndustrialControlToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "seigyoIndustrialControlDomainItems",
+      displayName: "seigyoIndustrialControlDomainItems",
+      pluralDisplayName: "seigyoIndustrialControlDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objIoPointRegistry,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
+export const actionRegisterIoPoint = defineCreateObjectAction({
+  objectType: objIoPointRegistry,
+  apiName: "register-io-point",
+  displayName: "Register I/O Point",
+  description: "Registers a new field-level I/O point into the control layer registry with calibration metadata and signal classification.",
   status: "active",
   parameterConfiguration: {
-    attestationId: reqStr(),
-    programName: reqStr(),
-    runtimeVersion: reqStr(),
-    structuredTextSource: reqStr(),
+    entityId: reqStr(),
+    pointAddress: reqStr(),
+    pointType: reqStr(),
+    engineeringUnit: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -363,17 +470,17 @@ export const actionAttestPlcProgram = defineCreateObjectAction({
   },
 });
 
-export const actionRegisterIoPoint = defineCreateObjectAction({
-  objectType: objIoPointRegistry,
-  apiName: "register-io-point",
-  displayName: "Register I/O Point",
-  description: "Register a new field-level I/O point with its logical address, type classification, and hardwired safety relay status.",
+export const actionAttestPlcProgram = defineCreateObjectAction({
+  objectType: objPlcProgramAttestation,
+  apiName: "attest-plc-program",
+  displayName: "Attest PLC Program",
+  description: "Issues a signed attestation for a compiled PLC program, binding source commit, safety class, and runtime target under ADR governance.",
   status: "active",
   parameterConfiguration: {
-    pointId: reqStr(),
-    pointName: reqStr(),
-    pointType: reqStr(),
-    address: reqStr(),
+    entityId: reqStr(),
+    programDigest: reqStr(),
+    sourceCommit: reqStr(),
+    safetyClass: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -385,33 +492,14 @@ export const actionRegisterIoPoint = defineCreateObjectAction({
 export const actionVerifyInterlock = defineCreateObjectAction({
   objectType: objInterlockVerificationRecord,
   apiName: "verify-interlock",
-  displayName: "Verify Safety Interlock",
-  description: "Record a safety interlock verification pass or failure for E-stop, over-pressure, over-temperature, gas detection, light curtain, or LOTO checks.",
+  displayName: "Verify Interlock",
+  description: "Records the result of an interlock verification test including response time measurement and fail-safe confirmation.",
   status: "active",
   parameterConfiguration: {
-    verificationId: reqStr(),
-    interlockType: reqStr(),
-    relayLevel: reqStr(),
-    passCount: reqInt(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionCollectTelemetryAggregate = defineCreateObjectAction({
-  objectType: objTelemetryAggregateRecord,
-  apiName: "collect-telemetry-aggregate",
-  displayName: "Collect Telemetry Aggregate",
-  description: "Aggregate telemetry samples from OpenPLC, FUXA, RapidSCADA, or OPC-UA sources into a single monitoring record.",
-  status: "active",
-  parameterConfiguration: {
-    aggregateId: reqStr(),
-    sourceSystem: reqStr(),
-    sampleCount: reqInt(),
-    meanValue: reqDbl(),
+    entityId: reqStr(),
+    interlockId: reqStr(),
+    verificationMethod: reqStr(),
+    result: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -424,13 +512,32 @@ export const actionIssueSetpointEnvelope = defineCreateObjectAction({
   objectType: objSetpointEnvelope,
   apiName: "issue-setpoint-envelope",
   displayName: "Issue Setpoint Envelope",
-  description: "Issue a new setpoint envelope defining acceptable process variable ranges bounded by hardwired safety limits.",
+  description: "Issues a governed setpoint envelope from L3 recipe orchestration to the control layer with execution mode binding.",
   status: "active",
   parameterConfiguration: {
-    envelopeId: reqStr(),
-    processVariable: reqStr(),
-    minSetpoint: reqDbl(),
-    maxSetpoint: reqDbl(),
+    entityId: reqStr(),
+    envelopeDigest: reqStr(),
+    issuedAt: reqTs(),
+    targetCell: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionCollectTelemetryAggregate = defineCreateObjectAction({
+  objectType: objTelemetryAggregateRecord,
+  apiName: "collect-telemetry-aggregate",
+  displayName: "Collect Telemetry Aggregate",
+  description: "Aggregates telemetry samples from registered I/O points into a time-windowed record for monitoring and analysis.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    aggregateWindowStart: reqTs(),
+    aggregateWindowEnd: reqTs(),
+    sampleCount: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -442,14 +549,14 @@ export const actionIssueSetpointEnvelope = defineCreateObjectAction({
 export const actionConductSilenReview = defineCreateObjectAction({
   objectType: objSilenSeigyoReview,
   apiName: "conduct-silen-review",
-  displayName: "Conduct Silent Seigyo Review",
-  description: "Initiate or complete a silent control-layer review ensuring no LLM or Murakumo inference touches safety-critical logic.",
+  displayName: "Conduct SIL Review",
+  description: "Initiates and records a Safety Integrity Level review of control layer artifacts against the seigyo safety charter.",
   status: "active",
   parameterConfiguration: {
-    reviewId: reqStr(),
-    reviewerName: reqStr(),
-    scope: reqStr(),
-    findingsCount: reqInt(),
+    entityId: reqStr(),
+    reviewScope: reqStr(),
+    reviewerId: reqStr(),
+    reviewedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

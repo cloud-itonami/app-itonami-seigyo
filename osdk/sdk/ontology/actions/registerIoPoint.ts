@@ -11,14 +11,14 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerIoPoint {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    address: {
-      displayName: 'Address';
+    calibrationDue: {
+      displayName: 'CalibrationDue';
       multiplicity: false;
-      nullable: false;
-      type: 'string';
+      nullable: true;
+      type: 'timestamp';
     };
-    attestationId: {
-      displayName: 'AttestationId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -35,6 +35,18 @@ export namespace registerIoPoint {
       nullable: false;
       type: 'boolean';
     };
+    engineeringUnit: {
+      displayName: 'EngineeringUnit';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -47,20 +59,14 @@ export namespace registerIoPoint {
       nullable: false;
       type: 'string';
     };
-    isHardwired: {
-      displayName: 'IsHardwired';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
-    };
-    pointId: {
-      displayName: 'PointId';
-      multiplicity: false;
-      nullable: false;
       type: 'string';
     };
-    pointName: {
-      displayName: 'PointName';
+    pointAddress: {
+      displayName: 'PointAddress';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -71,11 +77,23 @@ export namespace registerIoPoint {
       nullable: false;
       type: 'string';
     };
-    registeredAt: {
-      displayName: 'RegisteredAt';
+    rangeHigh: {
+      displayName: 'RangeHigh';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'double';
+    };
+    rangeLow: {
+      displayName: 'RangeLow';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -89,51 +107,49 @@ export namespace registerIoPoint {
       nullable: false;
       type: 'string';
     };
-    verificationId: {
-      displayName: 'VerificationId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
   };
 
   /**
-   * Register a new field-level I/O point with its logical address, type classification, and hardwired safety relay status.
+   * Registers a new field-level I/O point into the control layer registry with calibration metadata and signal classification.
    */
   export interface Params {
-    readonly address: ActionParam.PrimitiveType<'string'>;
+    readonly calibrationDue?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly attestationId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly engineeringUnit: ActionParam.PrimitiveType<'string'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isHardwired?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly pointId: ActionParam.PrimitiveType<'string'>;
-
-    readonly pointName: ActionParam.PrimitiveType<'string'>;
+    readonly pointAddress: ActionParam.PrimitiveType<'string'>;
 
     readonly pointType: ActionParam.PrimitiveType<'string'>;
 
-    readonly registeredAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly rangeHigh?: ActionParam.PrimitiveType<'double'> | null;
+
+    readonly rangeLow?: ActionParam.PrimitiveType<'double'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly verificationId?: ActionParam.PrimitiveType<'string'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Register a new field-level I/O point with its logical address, type classification, and hardwired safety relay status.
+     * Registers a new field-level I/O point into the control layer registry with calibration metadata and signal classification.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerIoPoint.Params,
@@ -148,31 +164,33 @@ export namespace registerIoPoint {
 }
 
 /**
- * Register a new field-level I/O point with its logical address, type classification, and hardwired safety relay status.
+ * Registers a new field-level I/O point into the control layer registry with calibration metadata and signal classification.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} address
- * @param {ActionParam.PrimitiveType<"string">} [attestationId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [calibrationDue]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} engineeringUnit
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isHardwired]
- * @param {ActionParam.PrimitiveType<"string">} pointId
- * @param {ActionParam.PrimitiveType<"string">} pointName
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} pointAddress
  * @param {ActionParam.PrimitiveType<"string">} pointType
- * @param {ActionParam.PrimitiveType<"timestamp">} [registeredAt]
+ * @param {ActionParam.PrimitiveType<"double">} [rangeHigh]
+ * @param {ActionParam.PrimitiveType<"double">} [rangeLow]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"string">} [verificationId]
  */
 export interface registerIoPoint extends ActionDefinition<registerIoPoint.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerIoPoint';
-    description: 'Register a new field-level I/O point with its logical address, type classification, and hardwired safety relay status.';
+    description: 'Registers a new field-level I/O point into the control layer registry with calibration metadata and signal classification.';
     displayName: 'Register I/O Point';
     modifiedEntities: {
       IoPointRegistry: {

@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { IoPointRegistry } from './IoPointRegistry.js';
-import type { SetpointEnvelope } from './SetpointEnvelope.js';
+import type { PlcProgramAttestation } from './PlcProgramAttestation.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,26 +17,34 @@ import type {
 
 export namespace InterlockVerificationRecord {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'envelopeId'
+    | 'entityId'
     | 'executionMode'
-    | 'failCount'
+    | 'failSafeConfirmed'
     | 'governanceStatus'
-    | 'interlockType'
-    | 'passCount'
-    | 'relayLevel'
+    | 'interlockId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'responseTimeMs'
+    | 'result'
     | 'updatedAt'
     | 'validationDigest'
-    | 'verificationId'
+    | 'verificationMethod'
     | 'verifiedAt';
 
   export interface Links {
-    readonly constrainingEnvelope: $SingleLinkAccessor<SetpointEnvelope>;
-    readonly verifiedPoints: IoPointRegistry.ObjectSet;
+    readonly verifiedProgram: $SingleLinkAccessor<PlcProgramAttestation>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -53,9 +60,9 @@ export namespace InterlockVerificationRecord {
     /**
      *   property status: active
      *
-     *   display name: 'EnvelopeId'
+     *   display name: 'EntityId'
      */
-    readonly envelopeId: $PropType['string'] | undefined;
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -65,9 +72,9 @@ export namespace InterlockVerificationRecord {
     /**
      *   property status: active
      *
-     *   display name: 'FailCount'
+     *   display name: 'FailSafeConfirmed'
      */
-    readonly failCount: $PropType['integer'] | undefined;
+    readonly failSafeConfirmed: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -77,21 +84,33 @@ export namespace InterlockVerificationRecord {
     /**
      *   property status: active
      *
-     *   display name: 'InterlockType'
+     *   display name: 'InterlockId'
      */
-    readonly interlockType: $PropType['string'] | undefined;
+    readonly interlockId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PassCount'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly passCount: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RelayLevel'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly relayLevel: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ResponseTimeMs'
+     */
+    readonly responseTimeMs: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Result'
+     */
+    readonly result: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,9 +126,9 @@ export namespace InterlockVerificationRecord {
     /**
      *   property status: active
      *
-     *   display name: 'VerificationId'
+     *   display name: 'VerificationMethod'
      */
-    readonly verificationId: $PropType['string'];
+    readonly verificationMethod: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,16 +156,16 @@ export interface InterlockVerificationRecord extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'InterlockVerificationRecord';
-  primaryKeyApiName: 'verificationId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: InterlockVerificationRecord.ObjectSet;
     props: InterlockVerificationRecord.Props;
     linksType: InterlockVerificationRecord.Links;
     strictProps: InterlockVerificationRecord.StrictProps;
-    requiredProps: 'verificationId';
+    requiredProps: 'entityId';
     apiName: 'InterlockVerificationRecord';
-    description: 'Record of safety interlock verification covering E-stop, over-pressure, over-temperature, gas detection, light curtain, and LOTO checks.';
+    description: 'Verification record confirming that safety interlock logic has been tested and passed under the ABSOLUTE safety invariant of ADR-2606111000 §3.';
     displayName: 'Interlock Verification Record';
     icon: {
       type: 'blueprint';
@@ -155,19 +174,24 @@ export interface InterlockVerificationRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      constrainingEnvelope: $ObjectMetadata.Link<SetpointEnvelope, false>;
-      verifiedPoints: $ObjectMetadata.Link<IoPointRegistry, true>;
+      verifiedProgram: $ObjectMetadata.Link<PlcProgramAttestation, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'verificationId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -183,9 +207,9 @@ export interface InterlockVerificationRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EnvelopeId'
+       *   display name: 'EntityId'
        */
-      envelopeId: $PropertyDef<'string', 'nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -195,9 +219,9 @@ export interface InterlockVerificationRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FailCount'
+       *   display name: 'FailSafeConfirmed'
        */
-      failCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      failSafeConfirmed: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,21 +231,33 @@ export interface InterlockVerificationRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'InterlockType'
+       *   display name: 'InterlockId'
        */
-      interlockType: $PropertyDef<'string', 'nullable', 'single'>;
+      interlockId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PassCount'
+       *   display name: 'OntologyVerificationState'
        */
-      passCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RelayLevel'
+       *   display name: 'RepositoryAnchorId'
        */
-      relayLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ResponseTimeMs'
+       */
+      responseTimeMs: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Result'
+       */
+      result: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -237,9 +273,9 @@ export interface InterlockVerificationRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'VerificationId'
+       *   display name: 'VerificationMethod'
        */
-      verificationId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      verificationMethod: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -249,7 +285,7 @@ export interface InterlockVerificationRecord extends $ObjectTypeDefinition {
     };
     rid: 'ri.InterlockVerificationRecord';
     status: 'ACTIVE';
-    titleProperty: 'verificationId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -259,7 +295,7 @@ export const InterlockVerificationRecord = {
   type: 'object',
   apiName: 'InterlockVerificationRecord',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'verificationId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.InterlockVerificationRecord',

@@ -11,8 +11,8 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace issueSetpointEnvelope {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    aggregateId: {
-      displayName: 'AggregateId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -29,8 +29,14 @@ export namespace issueSetpointEnvelope {
       nullable: false;
       type: 'boolean';
     };
-    envelopeId: {
-      displayName: 'EnvelopeId';
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    envelopeDigest: {
+      displayName: 'EnvelopeDigest';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -47,32 +53,32 @@ export namespace issueSetpointEnvelope {
       nullable: false;
       type: 'string';
     };
-    isSafetyBounded: {
-      displayName: 'IsSafetyBounded';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
     issuedAt: {
       displayName: 'IssuedAt';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
     };
-    maxSetpoint: {
-      displayName: 'MaxSetpoint';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
-      type: 'double';
+      nullable: true;
+      type: 'string';
     };
-    minSetpoint: {
-      displayName: 'MinSetpoint';
+    pidTuningSet: {
+      displayName: 'PidTuningSet';
       multiplicity: false;
-      nullable: false;
-      type: 'double';
+      nullable: true;
+      type: 'string';
     };
-    processVariable: {
-      displayName: 'ProcessVariable';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    targetCell: {
+      displayName: 'TargetCell';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -92,30 +98,32 @@ export namespace issueSetpointEnvelope {
   };
 
   /**
-   * Issue a new setpoint envelope defining acceptable process variable ranges bounded by hardwired safety limits.
+   * Issues a governed setpoint envelope from L3 recipe orchestration to the control layer with execution mode binding.
    */
   export interface Params {
-    readonly aggregateId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly envelopeId: ActionParam.PrimitiveType<'string'>;
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
+    readonly envelopeDigest: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isSafetyBounded?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly issuedAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly issuedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly maxSetpoint: ActionParam.PrimitiveType<'double'>;
+    readonly pidTuningSet?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly minSetpoint: ActionParam.PrimitiveType<'double'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly processVariable: ActionParam.PrimitiveType<'string'>;
+    readonly targetCell: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +133,7 @@ export namespace issueSetpointEnvelope {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Issue a new setpoint envelope defining acceptable process variable ranges bounded by hardwired safety limits.
+     * Issues a governed setpoint envelope from L3 recipe orchestration to the control layer with execution mode binding.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: issueSetpointEnvelope.Params,
@@ -140,30 +148,31 @@ export namespace issueSetpointEnvelope {
 }
 
 /**
- * Issue a new setpoint envelope defining acceptable process variable ranges bounded by hardwired safety limits.
+ * Issues a governed setpoint envelope from L3 recipe orchestration to the control layer with execution mode binding.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [aggregateId]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} envelopeId
+ * @param {ActionParam.PrimitiveType<"string">} entityId
+ * @param {ActionParam.PrimitiveType<"string">} envelopeDigest
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isSafetyBounded]
- * @param {ActionParam.PrimitiveType<"timestamp">} [issuedAt]
- * @param {ActionParam.PrimitiveType<"double">} maxSetpoint
- * @param {ActionParam.PrimitiveType<"double">} minSetpoint
- * @param {ActionParam.PrimitiveType<"string">} processVariable
+ * @param {ActionParam.PrimitiveType<"timestamp">} issuedAt
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [pidTuningSet]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} targetCell
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface issueSetpointEnvelope extends ActionDefinition<issueSetpointEnvelope.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'issueSetpointEnvelope';
-    description: 'Issue a new setpoint envelope defining acceptable process variable ranges bounded by hardwired safety limits.';
+    description: 'Issues a governed setpoint envelope from L3 recipe orchestration to the control layer with execution mode binding.';
     displayName: 'Issue Setpoint Envelope';
     modifiedEntities: {
       SetpointEnvelope: {

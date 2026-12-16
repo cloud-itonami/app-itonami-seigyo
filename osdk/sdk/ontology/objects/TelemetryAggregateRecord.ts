@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SetpointEnvelope } from './SetpointEnvelope.js';
+import type { IoPointRegistry } from './IoPointRegistry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,36 +17,52 @@ import type {
 
 export namespace TelemetryAggregateRecord {
   export type PropertyKeys =
-    | 'aggregateId'
-    | 'collectedAt'
+    | 'aggregateWindowEnd'
+    | 'aggregateWindowStart'
+    | 'alarmEventCount'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'meanValue'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'sampleCount'
-    | 'sourceSystem'
     | 'stdDeviation'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly setpointEnvelopes: SetpointEnvelope.ObjectSet;
+    readonly sourcePoints: IoPointRegistry.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AggregateId'
+     *   display name: 'AggregateWindowEnd'
      */
-    readonly aggregateId: $PropType['string'];
+    readonly aggregateWindowEnd: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CollectedAt'
+     *   display name: 'AggregateWindowStart'
      */
-    readonly collectedAt: $PropType['timestamp'] | undefined;
+    readonly aggregateWindowStart: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'AlarmEventCount'
+     */
+    readonly alarmEventCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -59,6 +75,12 @@ export namespace TelemetryAggregateRecord {
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -80,15 +102,21 @@ export namespace TelemetryAggregateRecord {
     /**
      *   property status: active
      *
-     *   display name: 'SampleCount'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly sampleCount: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceSystem'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sourceSystem: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SampleCount'
+     */
+    readonly sampleCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -128,16 +156,16 @@ export interface TelemetryAggregateRecord extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'TelemetryAggregateRecord';
-  primaryKeyApiName: 'aggregateId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: TelemetryAggregateRecord.ObjectSet;
     props: TelemetryAggregateRecord.Props;
     linksType: TelemetryAggregateRecord.Links;
     strictProps: TelemetryAggregateRecord.StrictProps;
-    requiredProps: 'aggregateId';
+    requiredProps: 'entityId';
     apiName: 'TelemetryAggregateRecord';
-    description: 'Aggregated telemetry data from field devices and SCADA systems, used for process monitoring and PID loop tuning.';
+    description: 'Aggregated telemetry data window from field devices, used for process monitoring, anomaly detection, and control loop performance analysis.';
     displayName: 'Telemetry Aggregate Record';
     icon: {
       type: 'blueprint';
@@ -146,30 +174,42 @@ export interface TelemetryAggregateRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      setpointEnvelopes: $ObjectMetadata.Link<SetpointEnvelope, true>;
+      sourcePoints: $ObjectMetadata.Link<IoPointRegistry, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'aggregateId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AggregateId'
+       *   display name: 'AggregateWindowEnd'
        */
-      aggregateId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      aggregateWindowEnd: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CollectedAt'
+       *   display name: 'AggregateWindowStart'
        */
-      collectedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      aggregateWindowStart: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'AlarmEventCount'
+       */
+      alarmEventCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -182,6 +222,12 @@ export interface TelemetryAggregateRecord extends $ObjectTypeDefinition {
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,15 +249,21 @@ export interface TelemetryAggregateRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SampleCount'
+       *   display name: 'OntologyVerificationState'
        */
-      sampleCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceSystem'
+       *   display name: 'RepositoryAnchorId'
        */
-      sourceSystem: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SampleCount'
+       */
+      sampleCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,7 +285,7 @@ export interface TelemetryAggregateRecord extends $ObjectTypeDefinition {
     };
     rid: 'ri.TelemetryAggregateRecord';
     status: 'ACTIVE';
-    titleProperty: 'aggregateId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +295,7 @@ export const TelemetryAggregateRecord = {
   type: 'object',
   apiName: 'TelemetryAggregateRecord',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'aggregateId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.TelemetryAggregateRecord',
